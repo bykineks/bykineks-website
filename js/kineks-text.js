@@ -158,19 +158,10 @@ $('languageList').textContent=LANGUAGES.join(' · ');
 
 (() => {
   const title = document.querySelector('.kt-hero h1');
-  const button = document.getElementById('ktHeroMotion');
   let inView = true;
   function updateMotion() {
-    const paused = button.getAttribute('aria-pressed') === 'true';
-    title.classList.toggle('is-paused', paused || !inView || document.hidden);
+    title.classList.toggle('is-paused', !inView || document.hidden);
   }
-  button.addEventListener('click', () => {
-    const paused = button.getAttribute('aria-pressed') !== 'true';
-    button.setAttribute('aria-pressed', String(paused));
-    button.setAttribute('aria-label', paused ? 'Play title animation' : 'Pause title animation');
-    button.firstElementChild.textContent = paused ? '▶' : 'Ⅱ';
-    updateMotion();
-  });
   if ('IntersectionObserver' in window) {
     const observer = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
