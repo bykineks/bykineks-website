@@ -115,3 +115,19 @@
     if (opener) opener.focus({preventScroll: true});
   });
 })();
+
+const neelaToggle = document.querySelector(".neela-toggle");
+neelaToggle.addEventListener("click", () => {
+  neelaToggle.setAttribute("aria-expanded", String(neelaToggle.getAttribute("aria-expanded") !== "true"));
+});
+
+const neelaModes = document.querySelectorAll('.neela-modes button');
+for (const button of neelaModes) {
+  button.addEventListener('click', () => {
+    for (const mode of neelaModes) {
+      const active = mode === button;
+      mode.setAttribute('aria-pressed', String(active));
+      document.getElementById(mode.getAttribute('aria-controls')).hidden = !active;
+    }
+  });
+}
