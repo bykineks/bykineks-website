@@ -179,10 +179,11 @@ html[data-theme="dark"] :is(.live-specimen, .control-row button, .control-headin
 main { padding-top:0; }
 .caelia-opening {
   position:relative;
-  min-height:max(300px,calc(100svh - 105px));
+  min-height:max(300px,100svh);
   display:grid;
   place-items:center;
-  padding:48px 0 72px;
+  padding:48px 0;
+  border-bottom:0;
 }
 .caelia-opening h1 {
   font-size:clamp(46px,min(20vw,48svh),340px);
@@ -190,8 +191,6 @@ main { padding-top:0; }
   line-height:1;
   margin:0;
 }
-.caelia-opening a { position:absolute; bottom:18px; padding:12px; font-size:12px; }
-.caelia-opening a:hover { text-decoration:underline; }
 #system .caelia-playground {
   position:relative;
   display:grid;
@@ -262,6 +261,7 @@ main { padding-top:0; }
   font-size:13px;
 }
 .caelia-resource-links a {
+  font-weight:600;
   display:inline-flex;
   align-items:center;
   gap:7px;
@@ -307,7 +307,13 @@ html[data-theme="dark"] { --caelia-paper:#151515; --caelia-strong:#eeede8; --cae
 #system #caeliaStyle { display:flex; flex-wrap:wrap; justify-content:space-between; }
 #system #caeliaStyle .control-block { min-width:0; }
 #system #caeliaStyle .control-row { flex-wrap:wrap; }
-.caelia-section-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:0 24px; border-block:1px solid color-mix(in srgb,currentColor 25%,transparent); }
+.caelia-section-nav { position:sticky; top:0; z-index:10; background:var(--caelia-paper); display:flex; justify-content:center; flex-wrap:wrap; gap:0 24px; border-block:1px solid color-mix(in srgb,currentColor 25%,transparent); }
 .caelia-section-nav a { padding:14px 0; font-size:12px; }
-#about-caelia,#system,#glyphs,#availability,#caelia-in-use { scroll-margin-top:24px; }
+#about-caelia { scroll-margin-top:24px; border-top:1.5px solid var(--caelia-strong); }
+#system,#glyphs,#availability,#caelia-in-use { scroll-margin-top:64px; }
 @media(max-width:620px) { #system .caelia-playground { padding-top:214px; } }
+
+@media (max-width:800px), (hover:none), (pointer:coarse) {
+  #system .caelia-tools { visibility:visible; }
+  #system .caelia-tools-toggle { display:none; }
+}
