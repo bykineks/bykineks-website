@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Explore Neela, an Art Nouveau serif in 27 styles. Compare nine weights in three widths.">
 <meta name="twitter:image" content="https://bykineks.com/assets/images/neela-serif-nouveau-typeface-27-styles-62-languages.webp">
 <link rel="stylesheet" href="/css/kineks.css?v=shared-layout-restore-1">
-<link rel="stylesheet" href="/css/neela.css?v=neela-format-1">
+<link rel="stylesheet" href="/css/neela.css?v=neela-clean-hero-4">
 <!-- GEO:PRODUCT-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -104,7 +104,7 @@
 </header>
 
 <main class="product">
-<div class="neela-hero"><h1 class="product-title">Neela</h1><a href="#about-neela">Explore Neela ↓</a></div>
+<div class="neela-hero"><h1 class="product-title">Neela</h1></div>
 
 <section id="about-neela" class="top-grid about-layout">
 <div>
@@ -123,8 +123,10 @@
 
 <nav class="neela-section-nav" aria-label="Neela page sections"><a href="#system">Try</a><a href="#neela-in-use">In use</a><a href="#glyphs">Characters</a><a href="#availability">Licensing</a></nav>
 <section id="system" class="type-system" aria-label="Neela type tester"><div class="type-system-head"><div class="type-system-title">Shape your words</div><div class="type-system-count">27 styles</div></div>
-<details class="neela-tools"><summary>Tester controls</summary>
-<div class="family-controls"><div class="axis-control"><label for="neela-width">Width</label><select id="neela-width"><option>Normal</option><option>Condensed</option><option>Expanded</option></select></div><div class="axis-control"><label for="neela-style">Weight</label><select id="neela-style"><optgroup label="Normal">
+<div class="neela-playground"><div id="typePreview" class="type-preview" contenteditable="plaintext-only" role="textbox" aria-label="Editable type specimen" aria-multiline="true" spellcheck="false">Garden ornaments</div>
+<button class="neela-toggle" type="button" aria-expanded="false" aria-controls="neelaTools">Tester controls</button><div class="neela-tools" id="neelaTools" role="group" aria-label="Specimen controls">
+<div class="neela-modes"><button type="button" aria-label="Type settings" title="Type settings" aria-controls="neelaType" aria-pressed="true">☷</button><button type="button" aria-label="Style settings" title="Style settings" aria-controls="neelaStyle" aria-pressed="false">A⁺</button></div>
+<div class="family-controls" id="neelaStyle" hidden><div class="axis-control"><label for="neela-width">Width</label><select id="neela-width"><option>Normal</option><option>Condensed</option><option>Expanded</option></select></div><div class="axis-control"><label for="neela-style">Weight</label><select id="neela-style"><optgroup label="Normal">
 <option value="/assets/fonts/neela/Neela-Thin.woff2">Thin · Normal</option>
 <option value="/assets/fonts/neela/Neela-ExtraLight.woff2">Extra Light · Normal</option>
 <option value="/assets/fonts/neela/Neela-Light.woff2">Light · Normal</option>
@@ -155,16 +157,14 @@
 <option value="/assets/fonts/neela/Neela-ExtraBoldExpanded.woff2">Extra Bold · Expanded</option>
 <option value="/assets/fonts/neela/Neela-BlackExpanded.woff2">Black · Expanded</option>
 </optgroup></select></div></div>
-<div class="specimen-controls">
+<div class="specimen-controls" id="neelaType">
   <div class="specimen-control"><div class="control-heading"><label for="sizeRange">Size</label><input aria-label="Size in pixels" id="sizeInput" type="number" min="12" max="240" step="1" value="60"><span>px</span></div><input id="sizeRange" type="range" min="12" max="240" step="1" value="60"></div>
   <div class="specimen-control"><div class="control-heading"><label for="leadingRange">Leading</label><input aria-label="Line height" id="leadingInput" type="number" min="0.60" max="2" step="0.01" value="1.15"></div><input id="leadingRange" type="range" min="0.60" max="2" step="0.01" value="1.15"></div>
   <div class="specimen-control"><div class="control-heading"><label for="trackingRange">Tracking</label><input aria-label="Tracking in em" id="trackingInput" type="number" min="-0.08" max="0.05" step="0.005" value="0"><span>em</span></div><input id="trackingRange" type="range" min="-0.08" max="0.05" step="0.005" value="0"></div>
   <button id="resetSpecimen" class="reset-button" type="button">Reset ↺</button>
 </div>
-</details>
-<div id="typePreview" class="type-preview" contenteditable="plaintext-only" role="textbox" aria-label="Editable type specimen" aria-multiline="true" spellcheck="false">Garden ornaments</div>
+</div></div>
 <div id="styleStatus" class="specimen-note" role="status">Neela Regular</div>
-<div class="specimen-note">Click the specimen text to edit it. Choose a style. Adjust size, leading, and tracking.</div>
 </section>
 
 <section id="neela-in-use" class="neela-in-use" aria-labelledby="neela-in-use-title">
@@ -599,14 +599,14 @@
 <section class="image-preview-section"><img src="/assets/images/neela-serif-nouveau-typeface-27-styles-62-languages.webp" alt="Neela typeface specimen" loading="lazy"></section>
 
 <section id="availability" class="availability"><h2>Availability</h2><div class="links">
-<a href="/assets/trial/Neela-Demo.zip" download>Free trial ↓</a>
-<a href="https://www.myfonts.com/collections/neela-font-bykineks">Buy licences ↗</a>
+<a href="/assets/trial/Neela-Demo.zip" download><span class="neela-link-window"><span class="neela-link-label">Free trial</span></span><span class="neela-link-arrow" aria-hidden="true">↓</span></a>
+<a href="https://www.myfonts.com/collections/neela-font-bykineks"><span class="neela-link-window"><span class="neela-link-label">Buy licences</span></span><span class="neela-link-arrow" aria-hidden="true">↗</span></a>
 </div></section>
 </main>
 
 <footer class="footer"><div class="info"><strong>Information</strong><a href="/about/">About ↗</a><a href="/contact/">Contact Us ↗</a><a href="https://id.pinterest.com/bykineks/" target="_blank">Pinterest ↗</a><a href="https://www.instagram.com/bykineks/" target="_blank">Instagram ↗</a><a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank">LinkedIn ↗</a></div><div><div class="brand">BYKINEKS</div><div class="copyline">2021–2026 Bykineks. All rights reserved</div></div></footer>
 </div>
 
-<script src="/js/neela.js?v=width-1"></script>
+<script src="/js/neela.js?v=neela-clean-hero-4"></script>
 </body>
 </html>

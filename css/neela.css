@@ -80,7 +80,7 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   display: grid;
   grid-template-rows: 1fr auto;
   place-items: center;
-  min-height: 75svh;
+  min-height: 100svh;
   padding-block: 24px;
   text-align: center;
 }
@@ -97,6 +97,10 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
 }
 
 .neela-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--neela-paper, #fff);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -111,11 +115,7 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   border-radius: 6px;
 }
 
-.neela-tools summary {
-  width: fit-content;
-  padding-block: 12px;
-  cursor: pointer;
-}
+
 
 #system .type-preview {
   display: grid;
@@ -123,4 +123,87 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   min-height: clamp(240px, 36vw, 460px);
   margin-inline: auto;
   text-align: center;
+}
+
+html[data-theme="dark"] { --neela-paper:#151515; --neela-action:#292929; }
+#system,#neela-in-use,#glyphs,#availability { scroll-margin-top:64px; }
+@font-face { font-family:NeelaActionUI; src:url("../assets/fonts/KineksCompact-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+#availability .links { gap:6px; }
+#availability .links a { display:inline-flex; align-items:center; min-height:44px; padding:8px 11px; background:var(--neela-action,#f3f3f3); font-family:NeelaActionUI,Arial,sans-serif; font-weight:600; text-decoration:none; }
+#availability .links a:is(:hover,:focus-visible) { border-radius:7px; }
+
+.neela-playground { display:grid; grid-template-columns:minmax(0,1fr); }
+.neela-playground > * { grid-column:1; min-width:0; }
+.neela-tools {
+  grid-row:1;
+  visibility:hidden;
+  margin:0;
+  padding:8px 12px;
+}
+.neela-toggle { grid-row:1; justify-self:start; z-index:1; }
+.neela-toggle[aria-expanded="true"] { grid-row:2; }
+.neela-toggle[aria-expanded="true"] + .neela-tools,
+.neela-tools:focus-within,
+#typePreview:focus-visible ~ .neela-tools { visibility:visible; }
+#system .type-preview { grid-row:3; width:100%; }
+@media (hover:hover) and (pointer:fine) {
+  .neela-playground:hover .neela-tools { visibility:visible; }
+  .neela-toggle:not(:focus):not([aria-expanded="true"]) { clip-path:inset(50%); }
+}
+@media (max-width:800px), (hover:none), (pointer:coarse) {
+  .neela-tools { visibility:visible; }
+  .neela-toggle { display:none; }
+}
+#availability .links a { gap:7px; transition:border-radius 200ms ease, background-color 200ms ease, color 200ms ease; }
+#availability .links a:is(:hover,:focus-visible) {
+  background:var(--black,#111);
+  color:var(--neela-paper,#fff);
+}
+.neela-link-window { overflow:hidden; }
+.neela-link-label,.neela-link-arrow { display:inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  #availability .links a:is(:hover,:focus-visible) .neela-link-label { animation:neela-link-roll 320ms ease both; }
+  .neela-link-arrow { transition:transform 200ms ease; }
+  #availability .links a:is(:hover,:focus-visible) .neela-link-arrow { transform:translateX(3px); }
+}
+@keyframes neela-link-roll {
+  0% { transform:translateY(0); }
+  49% { transform:translateY(-105%); }
+  50% { transform:translateY(105%); }
+  100% { transform:translateY(0); }
+}
+
+.neela-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.neela-tools :is(.family-controls,.specimen-controls) { flex:1 1 280px; min-width:0; margin:0; padding:0; border:0; gap:8px 12px; }
+.neela-tools .control-heading { flex-wrap:wrap; gap:4px; }
+.neela-tools .control-heading label { font-size:10px; text-transform:uppercase; }
+
+.neela-tools {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+}
+.neela-tools [hidden] { display:none; }
+.neela-modes { display:flex; border-inline-end:1px solid var(--neela-paper,#fff); }
+.neela-modes button {
+  width:40px;
+  min-height:44px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+}
+.neela-modes button[aria-pressed="true"] {
+  background:var(--black,#111);
+  color:var(--neela-paper,#fff);
+}
+.neela-modes button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+.neela-tools :is(.family-controls,.specimen-controls) { padding:6px 10px; align-items:center; }
+.neela-tools select { background:transparent; color:inherit; border:0; }
+@media (max-width:600px) {
+  .neela-tools { grid-template-columns:minmax(0,1fr); }
+  .neela-tools .specimen-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
