@@ -84,3 +84,19 @@
     if (opener) opener.focus({preventScroll: true});
   });
 })();
+
+const wakabaToggle = document.querySelector(".wakaba-toggle");
+wakabaToggle.addEventListener("click", () => {
+  wakabaToggle.setAttribute("aria-expanded", String(wakabaToggle.getAttribute("aria-expanded") !== "true"));
+});
+
+const wakabaModes = document.querySelectorAll('.wakaba-modes button');
+for (const button of wakabaModes) {
+  button.addEventListener('click', () => {
+    for (const mode of wakabaModes) {
+      const active = mode === button;
+      mode.setAttribute('aria-pressed', String(active));
+      document.getElementById(mode.getAttribute('aria-controls')).hidden = !active;
+    }
+  });
+}

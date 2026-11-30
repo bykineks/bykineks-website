@@ -70,14 +70,14 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   display: grid;
   grid-template-rows: 1fr auto;
   place-items: center;
-  min-height: 75svh;
+  min-height: 100svh;
   padding-block: 24px;
   text-align: center;
 }
 
 .wakaba-hero .product-title {
   margin: 0;
-  font-size: clamp(64px, 19vw, 290px);
+  font-size: clamp(48px, 17vw, 290px);
   line-height: 1.12;
 }
 
@@ -87,6 +87,10 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
 }
 
 .wakaba-section-nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--wakaba-paper, #fff);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -101,11 +105,7 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   border-radius: 6px;
 }
 
-.wakaba-tools summary {
-  width: fit-content;
-  padding-block: 12px;
-  cursor: pointer;
-}
+
 
 #system .type-preview {
   display: grid;
@@ -113,4 +113,87 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
   min-height: clamp(240px, 36vw, 460px);
   margin-inline: auto;
   text-align: center;
+}
+
+html[data-theme="dark"] { --wakaba-paper:#151515; --wakaba-action:#292929; }
+#system,#wakaba-in-use,#glyphs,#availability { scroll-margin-top:64px; }
+@font-face { font-family:WakabaActionUI; src:url("../assets/fonts/KineksCompact-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+#availability .links { gap:6px; }
+#availability .links a { display:inline-flex; align-items:center; min-height:44px; padding:8px 11px; background:var(--wakaba-action,#f3f3f3); font-family:WakabaActionUI,Arial,sans-serif; font-weight:600; text-decoration:none; }
+#availability .links a:is(:hover,:focus-visible) { border-radius:7px; }
+
+.wakaba-playground { display:grid; grid-template-columns:minmax(0,1fr); }
+.wakaba-playground > * { grid-column:1; min-width:0; }
+.wakaba-tools {
+  grid-row:1;
+  visibility:hidden;
+  margin:0;
+  padding:8px 12px;
+}
+.wakaba-toggle { grid-row:1; justify-self:start; z-index:1; }
+.wakaba-toggle[aria-expanded="true"] { grid-row:2; }
+.wakaba-toggle[aria-expanded="true"] + .wakaba-tools,
+.wakaba-tools:focus-within,
+#typePreview:focus-visible ~ .wakaba-tools { visibility:visible; }
+#system .type-preview { grid-row:3; width:100%; }
+@media (hover:hover) and (pointer:fine) {
+  .wakaba-playground:hover .wakaba-tools { visibility:visible; }
+  .wakaba-toggle:not(:focus):not([aria-expanded="true"]) { clip-path:inset(50%); }
+}
+@media (max-width:800px), (hover:none), (pointer:coarse) {
+  .wakaba-tools { visibility:visible; }
+  .wakaba-toggle { display:none; }
+}
+#availability .links a { gap:7px; transition:border-radius 200ms ease, background-color 200ms ease, color 200ms ease; }
+#availability .links a:is(:hover,:focus-visible) {
+  background:var(--black,#111);
+  color:var(--wakaba-paper,#fff);
+}
+.wakaba-link-window { overflow:hidden; }
+.wakaba-link-label,.wakaba-link-arrow { display:inline-block; }
+@media (prefers-reduced-motion:no-preference) {
+  #availability .links a:is(:hover,:focus-visible) .wakaba-link-label { animation:wakaba-link-roll 320ms ease both; }
+  .wakaba-link-arrow { transition:transform 200ms ease; }
+  #availability .links a:is(:hover,:focus-visible) .wakaba-link-arrow { transform:translateX(3px); }
+}
+@keyframes wakaba-link-roll {
+  0% { transform:translateY(0); }
+  49% { transform:translateY(-105%); }
+  50% { transform:translateY(105%); }
+  100% { transform:translateY(0); }
+}
+
+.wakaba-tools { display:flex; flex-wrap:wrap; align-items:center; gap:8px 16px; }
+.wakaba-tools :is(.family-controls,.specimen-controls) { flex:1 1 280px; min-width:0; margin:0; padding:0; border:0; gap:8px 12px; }
+.wakaba-tools .control-heading { flex-wrap:wrap; gap:4px; }
+.wakaba-tools .control-heading label { font-size:10px; text-transform:uppercase; }
+
+.wakaba-tools {
+  display:grid;
+  grid-template-columns:auto minmax(0,1fr);
+  align-items:stretch;
+  gap:0;
+  padding:0;
+  overflow:hidden;
+}
+.wakaba-tools [hidden] { display:none; }
+.wakaba-modes { display:flex; border-inline-end:1px solid var(--wakaba-paper,#fff); }
+.wakaba-modes button {
+  width:40px;
+  min-height:44px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+}
+.wakaba-modes button[aria-pressed="true"] {
+  background:var(--black,#111);
+  color:var(--wakaba-paper,#fff);
+}
+.wakaba-modes button:focus-visible { outline:2px solid currentColor; outline-offset:-4px; }
+.wakaba-tools :is(.family-controls,.specimen-controls) { padding:6px 10px; align-items:center; }
+.wakaba-tools select { background:transparent; color:inherit; border:0; }
+@media (max-width:600px) {
+  .wakaba-tools { grid-template-columns:minmax(0,1fr); }
+  .wakaba-tools .specimen-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
