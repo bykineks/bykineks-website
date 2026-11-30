@@ -50,7 +50,7 @@ html[data-theme="dark"] {
 main { padding-top:0; }
 .kineks-opening {
   position:relative;
-  min-height:max(300px,calc(100svh - 105px));
+  min-height:max(300px,100svh);
   display:grid;
   place-items:center;
   padding:48px 0;
