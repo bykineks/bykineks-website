@@ -131,6 +131,10 @@ html[data-theme="dark"] {
 }
 
 .alvera-section-nav {
+  position:sticky;
+  top:0;
+  z-index:10;
+  background:var(--alvera-paper,#fff);
   display:flex;
   justify-content:center;
   flex-wrap:wrap;
@@ -139,7 +143,8 @@ html[data-theme="dark"] {
 }
 .alvera-section-nav a { padding:13px 0; font-size:12px; }
 .alvera-section-nav a:hover { text-decoration:underline; }
-#variable,#alvera-in-use,#glyphs,#availability,#about-alvera { scroll-margin-top:24px; }
+#variable,#alvera-in-use,#glyphs,#availability { scroll-margin-top:60px; }
+#about-alvera { scroll-margin-top:24px; }
 #variable .type-system-title { margin:0; }
 :root {
   --alvera-fff:#fff;
@@ -262,7 +267,7 @@ html[data-theme="dark"] {
   overflow:hidden;
   clip-path:inset(50%);
 }
-@media(min-width:801px){#variable{scroll-margin-top:44px}}
+
 @media(max-width:700px) {
   .alvera-playground-toolbar { grid-template-columns:repeat(3,minmax(0,1fr)); }
   .alvera-playground-toolbar select { font-size:16px; }
