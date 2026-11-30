@@ -1,4 +1,5 @@
-@font-face{font-family:KineksTextVF;src:url("../assets/fonts/Kineks Text-VF.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:KineksCompactUI;src:url("../assets/fonts/KineksCompact-SemiBold.woff2") format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:KineksTextVF;src:url("../assets/fonts/Kineks Text-VF.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:AlveraVariable;src:url("../assets/fonts/Alvera-VF.woff2") format("woff2");font-weight:400 700;font-style:normal;font-display:swap}
 @font-face{font-family:KineksCompactUI;src:url("../assets/fonts/KineksCompact-Regular.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
 
@@ -119,8 +120,8 @@ html[data-theme="dark"] {
   display:grid;
   place-items:center;
   position:relative;
-  min-height:max(300px,calc(100svh - 105px));
-  padding:50px 0 68px;
+  min-height:max(300px,calc(100svh - 60px));
+  padding:48px 0;
 }
 .alvera-hero .product-title {
   font-size:clamp(46px,min(19vw,44svh),500px);
@@ -128,13 +129,7 @@ html[data-theme="dark"] {
   white-space:nowrap;
   margin:0;
 }
-.alvera-hero a {
-  position:absolute;
-  bottom:18px;
-  padding:12px;
-  font-size:12px;
-}
-.alvera-hero a:hover { text-decoration:underline; }
+
 .alvera-section-nav {
   display:flex;
   justify-content:center;
@@ -498,26 +493,18 @@ html[data-theme="dark"] #variable :is(.alvera-tester-modes button,#playVariable)
   75% { font-variation-settings:"wght" 400,"GRAD" 64; }
 }
 .alvera-hero .product-title.is-paused { animation-play-state:paused; }
-.alvera-hero-motion {
-  position:absolute;
-  right:0;
-  bottom:18px;
-  width:40px;
-  height:40px;
-  border:1px solid var(--alvera-bbb);
-  border-radius:50%;
-  background:transparent;
-  color:inherit;
-  cursor:pointer;
-}
 @media(prefers-reduced-motion:reduce) {
   .alvera-hero .product-title { animation:none; }
-  .alvera-hero-motion { display:none; }
-}
+  }
 
 #variable .alvera-playground-toolbar.alvera-mode-panel { grid-template-columns:minmax(0,1fr); }
 #variable .alvera-preset { margin:0; border:0; padding:0; max-width:none; }
 .alvera-hero .product-title { font-weight:700; }
 @media(max-width:450px) {
   #variable .alvera-axes.alvera-mode-panel { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+
+@media (max-width: 800px), (hover: none), (pointer: coarse) {
+  #variable .alvera-tester-tools { visibility: visible; opacity: 1; }
+  #variable .alvera-tools-toggle { display: none; }
 }
