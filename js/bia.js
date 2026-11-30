@@ -244,11 +244,9 @@ renderGlyphs();renderLanguages();applyVariable();applySpecimenControls();
 $('preview-count').textContent=Object.values(SECTIONS).reduce((total,chars)=>total+chars.length,0).toLocaleString('en-US')+' preview entries';
 const reducedMotion=matchMedia('(prefers-reduced-motion: reduce)');
 const heroTitle=document.querySelector('.bia-variable');
-const heroToggle=$('toggleHeroMotion');
 let heroInView = true;
 function updateHeroMotion(){
-  const paused = heroToggle.getAttribute('aria-pressed') === 'true';
-  heroTitle.classList.toggle('is-paused', paused || !heroInView || document.hidden);
+  heroTitle.classList.toggle('is-paused', reducedMotion.matches || !heroInView || document.hidden);
 }
 if ('IntersectionObserver' in window) {
   const heroObserver = new IntersectionObserver(([entry]) => {
@@ -257,21 +255,12 @@ if ('IntersectionObserver' in window) {
   });
   heroObserver.observe(heroTitle);
 }
-function setHeroPaused(paused){
-  heroToggle.setAttribute('aria-pressed',String(paused));
-  const label=paused?'Play title animation':'Pause title animation';
-  heroToggle.setAttribute('aria-label',label);
-  heroToggle.title=label;
-  heroToggle.querySelector('span').textContent=paused?'▶':'Ⅱ';
-  updateHeroMotion();
-}
-heroToggle.addEventListener('click',()=>setHeroPaused(heroToggle.getAttribute('aria-pressed')!=='true'));
-reducedMotion.addEventListener('change',()=>{stopAnimation();setHeroPaused(reducedMotion.matches)});
+reducedMotion.addEventListener('change',()=>{stopAnimation();updateHeroMotion()});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)stopAnimation();
   updateHeroMotion();
 });
-setHeroPaused(reducedMotion.matches);
+updateHeroMotion();
 
 function updateComparison(){
   const text=$('compareText').value;
@@ -299,15 +288,11 @@ function applyFeatures(){
   if(Object.keys(expected).every(key=>featureState[key]===expected[key])){selected=tag;break;}
  }
  $('featurePreset').value=selected;
- $('tryFeatures').hidden=!FEATURE_SAMPLES[selected];
 }
 $('featurePreset').addEventListener('change',()=>{
  const tag=$('featurePreset').value;featureState={...FEATURE_DEFAULTS};
  if(FEATURE_SAMPLES[tag])featureState[tag]=true;
  applyFeatures();
-});
-$('tryFeatures').addEventListener('click',()=>{
- const sample=FEATURE_SAMPLES[$('featurePreset').value];if(sample)$('liveSpecimen').textContent=sample;
 });
 applyFeatures();
 
