@@ -84,10 +84,10 @@ html[data-theme="dark"] .glyph:focus-visible { box-shadow: inset 0 0 0 2px curre
 main { padding-top:0; }
 .avita-opening {
   position:relative;
-  min-height:max(300px,calc(100svh - 105px));
+  min-height:max(300px,100svh);
   display:grid;
   place-items:center;
-  padding:48px 0 72px;
+  padding:48px 0;
 }
 .avita-opening .product-title {
   font-size:clamp(46px,min(24vw,48svh),340px);
@@ -95,8 +95,6 @@ main { padding-top:0; }
   line-height:1;
   margin:0;
 }
-.avita-opening a { position:absolute; bottom:18px; padding:12px; font-size:12px; }
-.avita-opening a:hover { text-decoration:underline; }
 #system .avita-playground {
   position:relative;
   display:grid;
@@ -208,10 +206,19 @@ main { padding-top:0; }
 
 :root { --avita-paper:#fff; --avita-strong:#111; --avita-selected:#f3f3f3; }
 html[data-theme="dark"] { --avita-paper:#151515; --avita-strong:#eeede8; --avita-selected:#292929; }
-.avita-section-nav { display:flex; justify-content:center; flex-wrap:wrap; gap:0 24px; border-block:1px solid color-mix(in srgb,currentColor 25%,transparent); }
+.avita-section-nav { position:sticky; top:0; z-index:10; background:var(--avita-paper,#fff); display:flex; justify-content:center; flex-wrap:wrap; gap:0 24px; border-block:1px solid color-mix(in srgb,currentColor 25%,transparent); }
 .avita-section-nav a { padding:14px 0; font-size:12px; }
 #system .type-system-title { margin:0; }
 #system .avita-tools [hidden] { display:none; }
 #system .avita-style { grid-template-columns:minmax(0,1fr); margin:0; }
 #system .type-preview { margin:0; border:0; overflow-wrap:anywhere; }
-#about-avita,#system,#glyphs,#avita-in-use,#availability { scroll-margin-top:24px; }
+#about-avita { scroll-margin-top:24px; }
+#system,#glyphs,#avita-in-use,#availability { scroll-margin-top:64px; }
+
+@font-face { font-family:AvitaActionUI; src:url("../assets/fonts/KineksCompact-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+html[data-theme="dark"] { --avita-paper:#151515; }
+.avita-resource-links a { font-family:AvitaActionUI,Arial,sans-serif; font-weight:600; }
+@media (max-width:800px), (hover:none), (pointer:coarse) {
+  #system .avita-tools { visibility:visible; }
+  #system .avita-tools-toggle { display:none; }
+}
