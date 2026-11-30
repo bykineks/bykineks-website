@@ -31,7 +31,6 @@ function applyFeatures(){
   }
  }
  $('featurePreset').value=activeLook||'original';
- $('useLookExample').hidden=!activeLook;
 }
 function applyVariable(){
   $('liveSpecimen').style.fontVariationSettings=Object.entries(state).map(([tag,value])=>'"'+tag+'" '+value).join(',');
@@ -84,11 +83,6 @@ $('featurePreset').addEventListener('change',()=>{
  if(activeLook)Object.assign(features,LOOKS[activeLook].features);
  applyFeatures();
  $('featureStatus').textContent=activeLook==='swash'?'Swashes apply to the first and last capital A.':'';
-});
-$('useLookExample').addEventListener('click',()=>{
- if(!activeLook)return;
- $('liveSpecimen').textContent=LOOKS[activeLook].text;
- applyFeatures();$('featureStatus').textContent='';
 });
 
 $('liveSpecimen').addEventListener('blur',()=>{if(activeLook==='swash')applyFeatures()});
@@ -175,17 +169,9 @@ $('languageList').textContent=LANGUAGES.join(' · ');
 
 const reducedMotion=matchMedia('(prefers-reduced-motion:reduce)');
 const heroTitle = $('arshila-title');
-const heroMotion = $('heroMotion');
 let heroInView = true;
 function updateHeroMotion(){
-  const paused = heroMotion.getAttribute('aria-pressed') === 'true';
-  heroTitle.classList.toggle('is-paused', paused || !heroInView || document.hidden);
-}
-function pauseHero(paused){
-  heroMotion.setAttribute('aria-pressed',String(paused));
-  heroMotion.setAttribute('aria-label',paused?'Play title animation':'Pause title animation');
-  heroMotion.firstElementChild.textContent=paused?'▶':'Ⅱ';
-  updateHeroMotion();
+  heroTitle.classList.toggle('is-paused', reducedMotion.matches || !heroInView || document.hidden);
 }
 if ('IntersectionObserver' in window) {
   const heroObserver = new IntersectionObserver(([entry]) => {
@@ -194,10 +180,9 @@ if ('IntersectionObserver' in window) {
   });
   heroObserver.observe(heroTitle);
 }
-heroMotion.addEventListener('click',()=>pauseHero(heroMotion.getAttribute('aria-pressed')!=='true'));
-reducedMotion.addEventListener('change',()=>{stopAnimation();pauseHero(reducedMotion.matches)});
+reducedMotion.addEventListener('change',()=>{stopAnimation();updateHeroMotion()});
 document.addEventListener('visibilitychange',()=>{
   if(document.hidden)stopAnimation();
   updateHeroMotion();
 });
-applyVariable();applyFeatures();resetSpecimen();pauseHero(reducedMotion.matches);
+applyVariable();applyFeatures();resetSpecimen();updateHeroMotion();
