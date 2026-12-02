@@ -34,7 +34,6 @@ This document maps real search / AI-answer intents to the strongest existing Byk
 | handwritten display font for packaging | `/wakaba/` | `/blog/wakaba/` | Strong contextual case study, schema pending |
 | dot matrix / retro-futuristic variable typeface | `/alvera/` | future modular type article | Strong product page, schema pending |
 | experimental variable typography | `/labs/` | individual Labs experiments | Strong Labs identity; experiment metadata can improve gradually |
-
 | fonts for skincare and perfume branding | `/blog/fonts-for-skincare-and-perfume-branding/` | `/bia/`, `/labs/bia/`, `/blog/what-is-a-type-system/` | Practical evaluation criteria and two existing Bia packaging concepts |
 
 ## Published query-oriented content
