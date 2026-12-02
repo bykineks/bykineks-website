@@ -457,3 +457,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(-
   #system .bia-tester-tools { visibility: visible; opacity: 1; }
   #system .bia-tools-toggle { display: none; }
 }
+
+.hero.fluid-hero { --fluid-bleed: 5.35vw; }
+@media (max-width: 800px) {
+  .hero.fluid-hero { --fluid-bleed: 5vw; }
+}

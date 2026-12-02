@@ -1,0 +1,67 @@
+.fluid-hero {
+  isolation: isolate;
+  --fluid-rose: 223 111 150;
+  --fluid-violet: 133 112 211;
+  --fluid-blue: 83 151 220;
+  --fluid-mint: 66 177 165;
+  --fluid-opacity: .74;
+  --fluid-intensity: .92;
+  --fluid-speed: .75;
+  --fluid-sensitivity: .85;
+  --fluid-blur: 2px;
+  --fluid-grain: .11;
+}
+html[data-theme="dark"] .fluid-hero {
+  --fluid-rose: 172 108 142;
+  --fluid-violet: 132 115 197;
+  --fluid-blue: 94 144 194;
+  --fluid-mint: 85 160 160;
+  --fluid-opacity: .52;
+  --fluid-intensity: .92;
+}
+.fluid-hero-art {
+  position: absolute;
+  inset: 0;
+  inset-inline: calc(-1 * var(--fluid-bleed, 0px));
+  z-index: 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(transparent, black 16%, black 77%, transparent);
+  mask-image: linear-gradient(transparent, black 16%, black 77%, transparent);
+  pointer-events: none;
+  opacity: var(--fluid-opacity);
+  transition: opacity 450ms ease;
+}
+.fluid-hero-art::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: .65;
+  background:
+    radial-gradient(ellipse 54% 32% at 11% 72%, rgb(var(--fluid-rose) / .46), transparent),
+    radial-gradient(ellipse 45% 23% at 49% 57%, rgb(var(--fluid-violet) / .38), transparent),
+    radial-gradient(ellipse 54% 32% at 89% 35%, rgb(var(--fluid-blue) / .48), transparent),
+    radial-gradient(ellipse 32% 18% at 82% 48%, rgb(var(--fluid-mint) / .32), transparent);
+}
+.fluid-hero-art canvas {
+  position: absolute;
+  width: 116%;
+  height: 100%;
+  inset: 0 auto auto -8%;
+  filter: blur(var(--fluid-blur));
+  opacity: 0;
+  transition: opacity 450ms ease;
+}
+.fluid-hero-art.is-rendered canvas { opacity: 1; }
+.fluid-hero-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: var(--fluid-grain);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.79' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='gray' filter='url(%23g)' d='M0 0h160v160H0z'/%3E%3C/svg%3E");
+  mask-image: radial-gradient(ellipse 62% 40% at 50% 53%, black, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .fluid-hero-art, .fluid-hero-art canvas { transition: none; }
+}
+
+.fluid-hero > :not(.fluid-hero-art) { position: relative; z-index: 1; }

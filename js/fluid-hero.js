@@ -1,0 +1,148 @@
+/* Opt in with .fluid-hero and a decorative .fluid-hero-art canvas.
+   Override the --fluid-* properties per specimen to tune the effect. */
+document.querySelectorAll('.fluid-hero').forEach(hero => {
+  const art = hero.querySelector('.fluid-hero-art');
+  const canvas = art?.querySelector('canvas');
+  const context = canvas?.getContext('2d', { alpha: true });
+  if (!context) return;
+
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  const target = { x: 0, y: 0 };
+  const position = { x: 0, y: 0 };
+  const velocity = { x: 0, y: 0 };
+  let pointer = null;
+  let visible = !('IntersectionObserver' in window);
+  let frame = 0;
+  let last = 0;
+  let time = 0;
+  let settings;
+  let palette;
+  let intensity;
+
+  function readSettings() {
+    const style = getComputedStyle(hero);
+    settings = {
+      colors: ['rose', 'violet', 'blue', 'mint'].map(name =>
+        style.getPropertyValue('--fluid-' + name).trim().split(/\s+/).map(Number)),
+      intensity: Number(style.getPropertyValue('--fluid-intensity')),
+      speed: Number(style.getPropertyValue('--fluid-speed')),
+      sensitivity: Number(style.getPropertyValue('--fluid-sensitivity'))
+    };
+    palette ??= settings.colors.map(color => [...color]);
+    intensity ??= settings.intensity;
+  }
+
+  function resize() {
+    const { width, height } = canvas.getBoundingClientRect();
+    const scale = Math.min(1, 850 / Math.max(width, height), Math.sqrt(400000 / (width * height)));
+    canvas.width = Math.max(1, Math.round(width * scale));
+    canvas.height = Math.max(1, Math.round(height * scale));
+    readSettings();
+    sync();
+  }
+
+  function move(event) {
+    if (event.pointerType !== 'mouse' && event.pointerId !== pointer) return;
+    const rect = art.getBoundingClientRect();
+    target.x = Math.max(-1, Math.min(1, 2 * (event.clientX - rect.left) / rect.width - 1));
+    target.y = Math.max(-1, Math.min(1, 2 * (event.clientY - rect.top) / rect.height - 1));
+  }
+
+  function release(event) {
+    if (event.pointerType !== 'mouse' && event.pointerId !== pointer) return;
+    pointer = null;
+    target.x = target.y = 0;
+  }
+
+  function draw(now) {
+    frame = 0;
+    const step = last ? Math.min(2, (now - last) / 16.67) : 1;
+    last = now;
+    time += step * .009 * settings.speed;
+    const mix = 1 - Math.exp(-step * .08);
+    for (const axis of ['x', 'y']) {
+      velocity[axis] = (velocity[axis] + (target[axis] - position[axis]) * .038 * step) * Math.pow(.79, step);
+      position[axis] += velocity[axis] * step;
+    }
+    intensity += (settings.intensity - intensity) * mix;
+
+    const { width, height } = canvas;
+    context.clearRect(0, 0, width, height);
+    const dx = position.x * settings.sensitivity;
+    const dy = position.y * settings.sensitivity;
+    palette.forEach((color, index) => {
+      color.forEach((channel, i) => { color[i] += (settings.colors[index][i] - channel) * mix; });
+      const gradient = context.createLinearGradient(0, height * .72, width, height * .3);
+      const tint = color.map(Math.round).join(',');
+      const accent = palette[(index + 1) % palette.length].map(Math.round).join(',');
+      gradient.addColorStop(0, 'rgba(' + tint + ',0)');
+      gradient.addColorStop(.20, 'rgba(' + tint + ',' + (.86 * intensity) + ')');
+      gradient.addColorStop(.50, 'rgba(' + accent + ',' + (.62 * intensity) + ')');
+      gradient.addColorStop(.77, 'rgba(' + tint + ',' + (.92 * intensity) + ')');
+      gradient.addColorStop(1, 'rgba(' + tint + ',0)');
+      context.fillStyle = gradient;
+
+      // Each ribbon narrows and flares independently as the wave folds.
+      for (let layer = 0; layer < 7; layer++) {
+        context.globalAlpha = .08 + layer * .014;
+        context.beginPath();
+        for (const side of [-1, 1]) {
+          for (let point = 0; point <= 40; point++) {
+            const x = (side === -1 ? point : 40 - point) / 40;
+            const envelope = Math.sin(Math.PI * x);
+            const fold = Math.sin(x * 6.8 + time + index * .39) * .14;
+            const wake = Math.sin(x * 12 - time * .7 + dx * 2.8) * .044;
+            const center = .67 - x * .28 + fold + wake + (index - 1.5) * .048
+              + envelope * (dy * .16 + dx * (x - .5) * .16);
+            const flare = .60 + .40 * Math.cos(x * 5.4 + index * .65 - time);
+            const spread = (.125 - layer * .017) * envelope * flare;
+            context.lineTo(x * width, (center + side * spread) * height);
+          }
+        }
+        context.closePath();
+        context.fill();
+      }
+    });
+    context.globalAlpha = 1;
+    art.classList.add('is-rendered');
+    sync();
+  }
+
+  function sync() {
+    const active = visible && !document.hidden && !reduced.matches;
+    if (active && !frame) frame = requestAnimationFrame(draw);
+    if (!active) {
+      cancelAnimationFrame(frame);
+      frame = last = 0;
+    }
+    if (reduced.matches) art.classList.remove('is-rendered');
+  }
+
+  hero.addEventListener('pointerdown', event => {
+    if (!event.isPrimary) return;
+    if (event.pointerType !== 'mouse') pointer = event.pointerId;
+    move(event);
+  }, { passive: true });
+  hero.addEventListener('pointermove', move, { passive: true });
+  for (const event of ['pointerup', 'pointercancel', 'pointerleave']) {
+    hero.addEventListener(event, release, { passive: true });
+  }
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      if (!visible) {
+        pointer = null;
+        target.x = target.y = 0;
+      }
+      sync();
+    }).observe(hero);
+  }
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(hero);
+  else window.addEventListener('resize', resize);
+  new MutationObserver(readSettings).observe(document.documentElement, {
+    attributes: true, attributeFilter: ['data-theme']
+  });
+  reduced.addEventListener('change', sync);
+  document.addEventListener('visibilitychange', sync);
+  resize();
+});
