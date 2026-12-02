@@ -26,7 +26,9 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         style.getPropertyValue('--fluid-' + name).trim().split(/\s+/).map(Number)),
       intensity: Number(style.getPropertyValue('--fluid-intensity')),
       speed: Number(style.getPropertyValue('--fluid-speed')),
-      sensitivity: Number(style.getPropertyValue('--fluid-sensitivity'))
+      sensitivity: Number(style.getPropertyValue('--fluid-sensitivity')),
+      slope: Number(style.getPropertyValue('--fluid-slope').trim() || '-.28'),
+      phase: Number(style.getPropertyValue('--fluid-phase').trim() || '0')
     };
     palette ??= settings.colors.map(color => [...color]);
     intensity ??= settings.intensity;
@@ -90,9 +92,9 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
           for (let point = 0; point <= 40; point++) {
             const x = (side === -1 ? point : 40 - point) / 40;
             const envelope = Math.sin(Math.PI * x);
-            const fold = Math.sin(x * 6.8 + time + index * .39) * .14;
+            const fold = Math.sin(x * 6.8 + time + index * .39 + settings.phase) * .14;
             const wake = Math.sin(x * 12 - time * .7 + dx * 2.8) * .044;
-            const center = .67 - x * .28 + fold + wake + (index - 1.5) * .048
+            const center =  .53 + (x - .5) * settings.slope + fold + wake + (index - 1.5) * .048
               + envelope * (dy * .16 + dx * (x - .5) * .16);
             const flare = .60 + .40 * Math.cos(x * 5.4 + index * .65 - time);
             const spread = (.125 - layer * .017) * envelope * flare;

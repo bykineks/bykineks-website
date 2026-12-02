@@ -554,3 +554,31 @@ h2.kicker{margin-top:0}.glyph-overview-title{margin:0}.hero{position:relative}
   #system .arshila-tester-tools { visibility: visible; opacity: 1; }
   #system .arshila-tools-toggle { display: none; }
 }
+
+.hero.fluid-hero {
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 201 111 102;
+  --fluid-violet: 155 102 142;
+  --fluid-blue: 219 159 104;
+  --fluid-mint: 222 190 131;
+  --fluid-opacity: .68;
+  --fluid-speed: .53;
+  --fluid-blur: 3px;
+  --fluid-slope: .49;
+  --fluid-phase: 1.7;
+}
+html[data-theme="dark"] .hero.fluid-hero {
+  --fluid-rose: 199 105 111;
+  --fluid-violet: 146 91 151;
+  --fluid-blue: 202 142 89;
+  --fluid-mint: 197 166 115;
+  --fluid-opacity: .62;
+}
+.hero.fluid-hero .fluid-hero-art::before {
+  background:
+    radial-gradient(ellipse 53% 34% at 15% 33%, rgb(var(--fluid-violet) / .35), transparent),
+    radial-gradient(ellipse 56% 30% at 87% 69%, rgb(var(--fluid-blue) / .45), transparent);
+}
+@media (max-width: 800px) {
+  .hero.fluid-hero { --fluid-bleed: 5vw; }
+}
