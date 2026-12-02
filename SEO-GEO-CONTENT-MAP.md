@@ -34,6 +34,7 @@ This document maps real search / AI-answer intents to the strongest existing Byk
 | handwritten display font for packaging | `/wakaba/` | `/blog/wakaba/` | Strong contextual case study, schema pending |
 | dot matrix / retro-futuristic variable typeface | `/alvera/` | future modular type article | Strong product page, schema pending |
 | experimental variable typography | `/labs/` | individual Labs experiments | Strong Labs identity; experiment metadata can improve gradually |
+| fonts for skincare and perfume branding | `/blog/fonts-for-skincare-and-perfume-branding/` | `/bia/`, `/labs/bia/`, `/blog/what-is-a-type-system/` | Practical evaluation criteria and two existing Bia packaging concepts |
 
 ## Published query-oriented content
 
@@ -74,6 +75,30 @@ The article explains the terminology without presenting “type system” as a r
 - Type-system article
 
 The article treats density as an information and hierarchy problem rather than a simple request for narrower text. It covers proportion, x-height, spacing, numerals, hierarchy, production-size testing, and useful compression before presenting Kineks Compact as one practical example.
+
+### Skincare and perfume branding typography
+
+**Published**: 2026-12-02 — `/blog/fonts-for-skincare-and-perfume-branding/`
+
+**Primary query family**
+- fonts for skincare branding
+- perfume packaging typography
+- beauty packaging typography
+- serif and sans-serif type systems for branding
+
+**Connected products and sources**
+- Bia product page and its existing La Skin / Midnight Haze packaging concepts
+- Bia Labs
+- Type-system article
+
+The article starts with hierarchy, readability, physical packaging constraints, and production-size testing. Bia is a practical example, with four classifications, five weights, five widths, Roman/Italic styles, and 200 static fonts plus variable-font options checked against the public product page. La Skin and Midnight Haze are application studies, not asserted client commissions. Glyph/language counts and release-development details are outside the article's scope.
+
+**Implemented relationships**
+- Blog index and Blog schema → article.
+- Article → Bia, Bia Labs, and the type-system article.
+- Bia gallery captions → the matching skincare and perfume sections.
+- Type-system article → the beauty-packaging application.
+- Sitemap and llms.txt → article.
 
 ## High-priority content opportunities
 
