@@ -317,3 +317,46 @@ html[data-theme="dark"] { --caelia-paper:#151515; --caelia-strong:#eeede8; --cae
   #system .caelia-tools { visibility:visible; }
   #system .caelia-tools-toggle { display:none; }
 }
+
+.caelia-opening {
+  --caelia-hero-bleed: 5.35vw;
+  isolation: isolate;
+}
+.caelia-opening .caelia-title { position: relative; z-index: 1; }
+.caelia-hero-glyphs {
+  position: absolute;
+  inset: 0 calc(-1 * var(--caelia-hero-bleed));
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 15%, #000 82%, transparent);
+  font: 700 clamp(230px, max(48vw, 46svh), 1100px)/1 Caelia, sans-serif;
+  font-synthesis: none;
+  --glyph-x: 0px;
+  --glyph-y: 0px;
+  --glyph-ink: #405ca3;
+  --glyph-accent: #8872ae;
+  --glyph-cool: #4a8999;
+  background: radial-gradient(ellipse at 52% 52%, rgb(107 129 175 / .12), transparent 75%);
+}
+html[data-theme="dark"] .caelia-hero-glyphs {
+  --glyph-ink: #667cc7;
+  --glyph-accent: #9c7ec5;
+  --glyph-cool: #5e9daa;
+}
+.caelia-hero-glyphs span {
+  position: absolute;
+  color: var(--glyph-ink);
+  opacity: .26;
+  filter: blur(clamp(8px, 1.2vw, 22px));
+  transform: translate(calc(-50% + var(--glyph-x) * var(--depth)), calc(-50% + var(--glyph-y) * var(--depth)));
+  transition: transform 400ms ease-out, color 350ms ease;
+}
+.caelia-hero-glyphs span:nth-child(1) { left: 7%; top: 49%; --depth: -.75; }
+.caelia-hero-glyphs span:nth-child(2) { left: 55%; top: 23%; color: var(--glyph-accent); --depth: .85; }
+.caelia-hero-glyphs span:nth-child(3) { left: 91%; top: 75%; color: var(--glyph-cool); --depth: 1.45; }
+@media (max-width: 800px) {
+  .caelia-opening { --caelia-hero-bleed: 5vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .caelia-hero-glyphs span { transform: translate(-50%, -50%); transition: none; }
+}
