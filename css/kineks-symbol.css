@@ -161,3 +161,46 @@ html[data-theme="dark"] { --symbols-paper:#151515; --symbols-rule:#555550; --sym
 }
 
 @font-face { font-family:KineksSymbolUI; src:url("../assets/fonts/KineksCompact-SemiBold.woff2") format("woff2"); font-weight:600; font-display:swap; }
+
+.symbols-opening {
+  --symbols-hero-bleed: 5.35vw;
+  isolation: isolate;
+}
+.symbols-opening-specimen { position: relative; z-index: 1; }
+.symbols-hero-pattern {
+  --symbol-x: 0px;
+  --symbol-y: 0px;
+  --symbol-turn: 0deg;
+  --symbol-blue: #3861a3;
+  --symbol-teal: #27837c;
+  --symbol-amber: #a57839;
+  position: absolute;
+  inset: 0 calc(-1 * var(--symbols-hero-bleed));
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(transparent, #000 18%, #000 80%, transparent);
+}
+html[data-theme="dark"] .symbols-hero-pattern {
+  --symbol-blue: #5b85d0;
+  --symbol-teal: #52a799;
+  --symbol-amber: #b9894a;
+}
+.symbols-hero-pattern svg {
+  position: absolute;
+  width: clamp(240px, 52vw, 950px);
+  height: auto;
+  fill: currentColor;
+  opacity: .23;
+  filter: blur(clamp(5px, .8vw, 14px));
+  transform: translate(calc(-50% + var(--symbol-x) * var(--depth)), calc(-50% + var(--symbol-y) * var(--depth))) rotate(calc(var(--tilt) + var(--symbol-turn) * var(--depth)));
+  transition: transform 360ms ease-out, color 350ms ease;
+}
+.symbols-hero-pattern svg:nth-child(1) { left: 8%; top: 58%; color: var(--symbol-blue); --depth: -.9; --tilt: -18deg; }
+.symbols-hero-pattern svg:nth-child(2) { left: 72%; top: 30%; color: var(--symbol-teal); --depth: 1; --tilt: 22deg; }
+.symbols-hero-pattern svg:nth-child(3) { left: 91%; top: 76%; color: var(--symbol-amber); --depth: 1.35; --tilt: -12deg; }
+@media (max-width: 800px) {
+  .symbols-opening { --symbols-hero-bleed: 5vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .symbols-hero-pattern svg { transform: translate(-50%, -50%) rotate(var(--tilt)); transition: none; }
+}
