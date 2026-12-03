@@ -177,3 +177,26 @@ main { padding-top:0; }
   #system .kineks-tools { visibility:visible; }
   #system .kineks-tools-toggle { display:none; }
 }
+
+.kineks-opening.fluid-hero {
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 153 159 116;
+  --fluid-violet: 182 134 99;
+  --fluid-blue: 103 137 145;
+  --fluid-opacity: .65;
+  --fluid-speed: .45;
+  --fluid-blur: clamp(5px, .9vw, 14px);
+  --fluid-grain: .08;
+}
+html[data-theme="dark"] .kineks-opening.fluid-hero {
+  --fluid-rose: 143 151 99;
+  --fluid-violet: 179 130 90;
+  --fluid-blue: 100 136 150;
+  --fluid-opacity: .71;
+}
+.kineks-opening .fluid-hero-art::before {
+  background: linear-gradient(112deg, rgb(var(--fluid-rose) / .19), rgb(var(--fluid-violet) / .21), rgb(var(--fluid-blue) / .20));
+}
+@media (max-width: 800px) {
+  .kineks-opening.fluid-hero { --fluid-bleed: 5vw; }
+}
