@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const layers = hero.dataset.fluidShape === "layers";
   const flowers = hero.dataset.fluidShape === "flowers";
   const glass = hero.dataset.fluidShape === "glass";
   const ink = hero.dataset.fluidShape === "ink";
@@ -79,7 +80,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    if (flowers) drawFlowers(width, height, dx, dy);
+    if (layers) drawLayers(width, height, dx, dy);
+    else if (flowers) drawFlowers(width, height, dx, dy);
     else if (glass) drawGlass(width, height, dx, dy);
     else if (ink) drawInk(width, height, dx, dy);
     else if (orbit) drawOrbit(width, height, dx, dy);
@@ -147,6 +149,26 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawLayers(width, height, dx, dy) {
+    const sheets = [[.16,.52,-.25], [.50,.46,.12], [.84,.56,-.15]];
+    for (const [index, [x, y, tilt]] of sheets.entries()) {
+      const depth = (index - 1) * .065;
+      const sheetWidth = width * .62;
+      const sheetHeight = height * .65;
+      context.save();
+      context.translate(width * (x + dx * depth), height * (y + dy * depth));
+      context.rotate(tilt + dx * .06 + Math.sin(time + index) * .024);
+      const tint = palette[index].map(Math.round).join(',');
+      const wash = context.createLinearGradient(0, -sheetHeight / 2, 0, sheetHeight / 2);
+      wash.addColorStop(0, 'rgba(' + tint + ',' + intensity * .22 + ')');
+      wash.addColorStop(.48, 'rgba(' + tint + ',' + intensity * .74 + ')');
+      wash.addColorStop(1, 'rgba(' + tint + ',' + intensity * .30 + ')');
+      context.fillStyle = wash;
+      context.fillRect(-sheetWidth / 2, -sheetHeight / 2, sheetWidth, sheetHeight);
+      context.restore();
     }
   }
 
