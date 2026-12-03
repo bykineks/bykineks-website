@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const glass = hero.dataset.fluidShape === "glass";
   const ink = hero.dataset.fluidShape === "ink";
   const orbit = hero.dataset.fluidShape === "orbit";
   const blocks = hero.dataset.fluidShape === "blocks";
@@ -77,7 +78,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    if (ink) drawInk(width, height, dx, dy);
+    if (glass) drawGlass(width, height, dx, dy);
+    else if (ink) drawInk(width, height, dx, dy);
     else if (orbit) drawOrbit(width, height, dx, dy);
     else if (blocks) drawBlocks(width, height, dx, dy);
     else palette.forEach((color, index) => {
@@ -143,6 +145,31 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawGlass(width, height, dx, dy) {
+    const unit = Math.min(width, height);
+    const panes = [[.12,.72,-.52], [.39,.56,-.25], [.65,.48,.24], [.88,.67,.50]];
+    for (const [index, [x, y, tilt]] of panes.entries()) {
+      const reach = unit * (.30 + index * .025);
+      const depth = .055 + index * .022;
+      const drift = Math.sin(time * .45 + index) * unit * .023;
+      context.save();
+      context.translate(width * x + dx * unit * depth, height * y + dy * unit * depth + drift);
+      context.rotate(tilt + dx * .09);
+      const tint = palette[index].map(Math.round).join(',');
+      const glass = context.createLinearGradient(-reach, -reach, reach, reach * 1.5);
+      glass.addColorStop(0, 'rgba(' + tint + ',' + intensity * .12 + ')');
+      glass.addColorStop(.48, 'rgba(' + tint + ',' + intensity * .70 + ')');
+      glass.addColorStop(1, 'rgba(' + tint + ',' + intensity * .35 + ')');
+      context.fillStyle = glass;
+      context.beginPath();
+      context.moveTo(0, -reach * 1.7);
+      context.bezierCurveTo(reach * 1.46, -reach * .63, reach * .95, reach * 1.30, 0, reach * 1.7);
+      context.bezierCurveTo(-reach * .95, reach * 1.30, -reach * 1.46, -reach * .63, 0, -reach * 1.7);
+      context.fill();
+      context.restore();
     }
   }
 
