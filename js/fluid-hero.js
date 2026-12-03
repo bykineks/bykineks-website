@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const flowers = hero.dataset.fluidShape === "flowers";
   const glass = hero.dataset.fluidShape === "glass";
   const ink = hero.dataset.fluidShape === "ink";
   const orbit = hero.dataset.fluidShape === "orbit";
@@ -78,7 +79,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    if (glass) drawGlass(width, height, dx, dy);
+    if (flowers) drawFlowers(width, height, dx, dy);
+    else if (glass) drawGlass(width, height, dx, dy);
     else if (ink) drawInk(width, height, dx, dy);
     else if (orbit) drawOrbit(width, height, dx, dy);
     else if (blocks) drawBlocks(width, height, dx, dy);
@@ -145,6 +147,37 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawFlowers(width, height, dx, dy) {
+    const unit = Math.min(width, height);
+    const pointerX = width * (.5 + dx * .5);
+    const pointerY = height * (.5 + dy * .5);
+    const flowers = [[.12,.63,.27,6], [.46,.28,.22,5], [.73,.67,.30,7], [.91,.32,.17,5]];
+    for (const [index, [x, y, size, lobes]] of flowers.entries()) {
+      const centerX = width * x;
+      const centerY = height * y;
+      const distance = Math.hypot(centerX - pointerX, centerY - pointerY) / unit;
+      const opening = Math.exp(-distance * distance * 9);
+      const radius = unit * size * (1 + opening * .28);
+      const rotation = time * .32 * (index % 2 ? 1 : -1) + dx * opening * .9;
+      context.fillStyle = 'rgb(' + palette[index].map(Math.round).join(',') + ')';
+      context.globalAlpha = (.46 + opening * .25) * intensity;
+      context.beginPath();
+      for (let step = 0; step <= 96; step++) {
+        const angle = step / 96 * Math.PI * 2;
+        const edge = radius * (.78 + (.15 + opening * .06) * Math.cos(lobes * angle));
+        context.lineTo(centerX + Math.cos(angle + rotation) * edge, centerY + Math.sin(angle + rotation) * edge);
+      }
+      context.closePath();
+      context.fill();
+
+      context.fillStyle = 'rgb(' + palette[(index + 1) % 4].map(Math.round).join(',') + ')';
+      context.globalAlpha = .75 * intensity;
+      context.beginPath();
+      context.arc(centerX, centerY, radius * .24, 0, Math.PI * 2);
+      context.fill();
     }
   }
 

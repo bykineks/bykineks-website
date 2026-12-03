@@ -197,3 +197,31 @@ html[data-theme="dark"] { --wakaba-paper:#151515; --wakaba-action:#292929; }
   .wakaba-tools { grid-template-columns:minmax(0,1fr); }
   .wakaba-tools .specimen-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+.wakaba-hero.fluid-hero {
+  position: relative;
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 222 102 75;
+  --fluid-violet: 239 177 65;
+  --fluid-blue: 78 140 109;
+  --fluid-mint: 108 116 181;
+  --fluid-opacity: .69;
+  --fluid-speed: .62;
+  --fluid-blur: clamp(2px, .55vw, 9px);
+  --fluid-grain: .10;
+}
+html[data-theme="dark"] .wakaba-hero.fluid-hero {
+  --fluid-rose: 208 91 71;
+  --fluid-violet: 220 163 65;
+  --fluid-blue: 75 154 121;
+  --fluid-mint: 92 105 169;
+  --fluid-opacity: .76;
+}
+.wakaba-hero .fluid-hero-art::before {
+  background:
+    radial-gradient(ellipse at 12% 64%, rgb(var(--fluid-rose) / .24), transparent 56%),
+    radial-gradient(ellipse at 78% 52%, rgb(var(--fluid-blue) / .25), transparent 60%);
+}
+@media (max-width: 800px) {
+  .wakaba-hero.fluid-hero { --fluid-bleed: 5vw; }
+}

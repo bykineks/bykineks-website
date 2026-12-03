@@ -20,7 +20,8 @@
 <meta name="twitter:description" content="Try Wakaba, a playful handwritten display face. Explore its ligatures and character set.">
 <meta name="twitter:image" content="https://bykineks.com/assets/images/wakaba-playful-display-font-handwritten-organic-lettering.webp">
 <link rel="stylesheet" href="/css/kineks.css?v=shared-layout-restore-1">
-<link rel="stylesheet" href="/css/wakaba.css?v=wakaba-clean-hero-1">
+<link rel="stylesheet" href="/css/fluid-hero.css?v=3">
+<link rel="stylesheet" href="/css/wakaba.css?v=flower-hero-1">
 <!-- GEO:PRODUCT-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -99,7 +100,10 @@
 </header>
 
 <main class="product">
-<div class="wakaba-hero"><h1 class="product-title">Wakaba</h1></div>
+<section class="wakaba-hero fluid-hero" data-fluid-shape="flowers" aria-labelledby="wakaba-title">
+  <div class="fluid-hero-art" aria-hidden="true"><canvas></canvas></div>
+  <h1 class="product-title" id="wakaba-title">Wakaba</h1>
+</section>
 
 <section id="about-wakaba" class="top-grid about-layout">
 <div>
@@ -753,5 +757,6 @@
 </div>
 
 <script src="/js/wakaba.js?v=3"></script>
+<script src="/js/fluid-hero.js?v=17" defer></script>
 </body>
 </html>
