@@ -207,3 +207,31 @@ html[data-theme="dark"] { --neela-paper:#151515; --neela-action:#292929; }
   .neela-tools { grid-template-columns:minmax(0,1fr); }
   .neela-tools .specimen-controls { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
+
+.neela-hero.fluid-hero {
+  position: relative;
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 63 127 110;
+  --fluid-violet: 174 140 79;
+  --fluid-blue: 141 90 134;
+  --fluid-mint: 80 120 150;
+  --fluid-opacity: .72;
+  --fluid-speed: .52;
+  --fluid-blur: clamp(3px, .6vw, 10px);
+  --fluid-grain: .08;
+}
+html[data-theme="dark"] .neela-hero.fluid-hero {
+  --fluid-rose: 83 150 124;
+  --fluid-violet: 190 151 83;
+  --fluid-blue: 159 104 149;
+  --fluid-mint: 102 140 179;
+  --fluid-opacity: .78;
+}
+.neela-hero .fluid-hero-art::before {
+  background:
+    radial-gradient(ellipse at 18% 73%, rgb(var(--fluid-rose) / .27), transparent 62%),
+    radial-gradient(ellipse at 73% 36%, rgb(var(--fluid-violet) / .29), transparent 63%);
+}
+@media (max-width: 800px) {
+  .neela-hero.fluid-hero { --fluid-bleed: 5vw; }
+}
