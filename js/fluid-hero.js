@@ -143,28 +143,32 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   }
 
   function drawBlocks(width, height, dx, dy) {
-    const tile = Math.min(width * .165, height * .30);
+    const tile = Math.min(width, height) * .24;
     const pointerX = width * (.5 + dx * .5);
     const pointerY = height * (.5 + dy * .5);
+    // Overscan the outer tiles so blur and motion reach the edge of the hero.
     const tiles = [
-      [-2.38, -1.03, 1.26, 1.71, 0],
-      [-.94, -1.14, 1.88, .79, 1],
-      [-.94, -.17, .78, 1.31, 2],
-      [.02, -.17, 1.31, 1.31, 0],
-      [1.51, -.88, .87, 1.05, 3]
+      [-.12, -.14, .40, .83, 0, "y"],
+      [.30, -.15, .45, .56, 1, "x"],
+      [.29, .43, .23, .72, 2, "y"],
+      [.54, .44, .28, .73, 0, "x"],
+      [.77, -.12, .34, .54, 3, "y"],
+      [.84, .45, .29, .71, 1, "y"],
+      [-.10, .71, .37, .42, 3, "x"]
     ];
 
-    for (const [column, row, columns, rows, color] of tiles) {
-      const x = width * .5 + column * tile;
-      const y = height * .5 + row * tile;
-      const offsetX = x + columns * tile / 2 - pointerX;
-      const offsetY = y + rows * tile / 2 - pointerY;
-      const proximity = Math.exp(-Math.hypot(offsetX, offsetY) / tile);
-      const axis = columns > rows ? 'x' : 'y';
-      const travel = tile * .55 * proximity * (axis === 'x' ? dx : dy);
+    for (const [left, top, tileWidth, tileHeight, color, axis] of tiles) {
+      const x = left * width;
+      const y = top * height;
+      const w = tileWidth * width;
+      const h = tileHeight * height;
+      const offsetX = x + w / 2 - pointerX;
+      const offsetY = y + h / 2 - pointerY;
+      const proximity = Math.exp(-Math.hypot(offsetX, offsetY) / (tile * 1.8));
+      const travel = tile * .55 * proximity * (axis === "x" ? dx : dy);
       context.fillStyle = 'rgb(' + palette[color].map(Math.round).join(',') + ')';
-      context.globalAlpha = (.61 + proximity * .30) * intensity;
-      context.fillRect(x + (axis === 'x' ? travel : 0), y + (axis === 'y' ? travel : 0), columns * tile, rows * tile);
+      context.globalAlpha = (.43 + proximity * .30) * intensity;
+      context.fillRect(x + (axis === "x" ? travel : 0), y + (axis === "y" ? travel : 0), w, h);
     }
   }
 
