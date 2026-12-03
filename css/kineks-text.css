@@ -421,3 +421,45 @@ html[data-theme="dark"] #system :is(.kt-tester-modes button,#playVariable)[aria-
 }
 
 .reading-text, #glyphPreviewName { font-family:KineksText,sans-serif; }
+
+.kt-hero {
+  --reading-bleed: 5.35vw;
+  isolation: isolate;
+}
+
+.kt-reading-light {
+  position: absolute;
+  inset: 0 calc(-1 * var(--reading-bleed));
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  --reading-paper: 183 155 116;
+  --reading-shadow: 92 108 126;
+  --reading-glow: 242 203 149;
+  background:
+    radial-gradient(ellipse 48% 65% at 6% 50%, rgb(var(--reading-paper) / .22), transparent),
+    radial-gradient(ellipse 49% 69% at 96% 54%, rgb(var(--reading-shadow) / .18), transparent);
+  mask-image: linear-gradient(transparent, #000 17%, #000 78%, transparent);
+}
+
+.kt-reading-light::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+  background: radial-gradient(ellipse 40% 48% at 50% 48%, rgb(var(--reading-glow) / .49), transparent);
+  transform: translate(var(--reading-x, 0px), var(--reading-y, 0px));
+  transition: transform 420ms ease-out;
+}
+
+html[data-theme="dark"] .kt-reading-light {
+  --reading-paper: 145 118 80;
+  --reading-shadow: 95 113 147;
+  --reading-glow: 168 124 75;
+}
+
+@media (max-width: 800px) {
+  .kt-hero { --reading-bleed: 5vw; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kt-reading-light::before { transform: none; transition: none; }
+}
