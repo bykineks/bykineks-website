@@ -20,7 +20,8 @@
 <meta name="twitter:description" content="Try GIN, a calligraffiti-inspired display script. Edit the lettering, compare ligatures and explore the glyphs.">
 <meta name="twitter:image" content="https://bykineks.com/assets/images/gin-calligraffiti-script-font-decorative-lettering-typeface.webp">
 <link rel="stylesheet" href="/css/kineks.css?v=shared-layout-restore-1">
-<link rel="stylesheet" href="/css/gin.css?v=gin-clean-hero-1">
+<link rel="stylesheet" href="/css/fluid-hero.css?v=3">
+<link rel="stylesheet" href="/css/gin.css?v=ink-hero-1">
 <!-- GEO:PRODUCT-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -99,7 +100,10 @@
 </header>
 
 <main class="product">
-<section class="gin-opening"><h1 class="product-title">GIN</h1></section>
+<section class="gin-opening fluid-hero" data-fluid-shape="ink" aria-labelledby="gin-title">
+  <div class="fluid-hero-art" aria-hidden="true"><canvas></canvas></div>
+  <h1 class="product-title" id="gin-title">GIN</h1>
+</section>
 
 <section class="top-grid about-layout" id="about-gin">
 <div>
@@ -626,5 +630,6 @@
 </div>
 
 <script src="/js/gin.js?v=gin-format-1"></script>
+<script src="/js/fluid-hero.js?v=15" defer></script>
 </body>
 </html>

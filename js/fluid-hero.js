@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const ink = hero.dataset.fluidShape === "ink";
   const orbit = hero.dataset.fluidShape === "orbit";
   const blocks = hero.dataset.fluidShape === "blocks";
   const bloom = hero.dataset.fluidShape === "bloom";
@@ -76,7 +77,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    if (orbit) drawOrbit(width, height, dx, dy);
+    if (ink) drawInk(width, height, dx, dy);
+    else if (orbit) drawOrbit(width, height, dx, dy);
     else if (blocks) drawBlocks(width, height, dx, dy);
     else palette.forEach((color, index) => {
       color.forEach((channel, i) => { color[i] += (settings.colors[index][i] - channel) * mix; });
@@ -141,6 +143,32 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawInk(width, height, dx, dy) {
+    const pools = [[.13,.60,.31,.37], [.40,.70,.26,.32], [.69,.38,.34,.39], [.93,.60,.24,.29]];
+    for (const [index, [x, y, spreadX, spreadY]] of pools.entries()) {
+      const drift = time * .28 + index * 1.8;
+      context.save();
+      context.translate(width * (x + dx * .11), height * (y + dy * .13));
+      context.scale(width * spreadX, height * spreadY);
+      const tint = palette[index].map(Math.round).join(',');
+      const wash = context.createRadialGradient(-.16, .09, 0, 0, 0, 1);
+      wash.addColorStop(0, 'rgba(' + tint + ',' + intensity * .76 + ')');
+      wash.addColorStop(.68, 'rgba(' + tint + ',' + intensity * .38 + ')');
+      wash.addColorStop(1, 'rgba(' + tint + ',0)');
+      context.fillStyle = wash;
+      context.beginPath();
+      for (let step = 0; step < 64; step++) {
+        const angle = step / 64 * Math.PI * 2;
+        const edge = .85 + Math.sin(angle * 3 + drift) * .15
+          + Math.cos(angle * 7 - drift) * .07 + Math.sin(angle * 13 + index) * .035;
+        context.lineTo(Math.cos(angle) * edge, Math.sin(angle) * edge);
+      }
+      context.closePath();
+      context.fill();
+      context.restore();
     }
   }
 

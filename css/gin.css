@@ -208,3 +208,30 @@ html[data-theme="dark"] { --gin-paper:#151515; --gin-strong:#eeede8; --gin-selec
   #system .gin-tools { visibility:visible; }
   #system .gin-tools-toggle { display:none; }
 }
+
+.gin-opening.fluid-hero {
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 100 48 68;
+  --fluid-violet: 141 61 61;
+  --fluid-blue: 115 78 133;
+  --fluid-mint: 161 106 77;
+  --fluid-opacity: .65;
+  --fluid-blur: clamp(4px, .8vw, 12px);
+  --fluid-grain: .16;
+  --fluid-speed: .58;
+}
+html[data-theme="dark"] .gin-opening.fluid-hero {
+  --fluid-rose: 157 61 86;
+  --fluid-violet: 167 84 63;
+  --fluid-blue: 122 83 153;
+  --fluid-mint: 155 103 72;
+  --fluid-opacity: .74;
+}
+.gin-opening .fluid-hero-art::before {
+  background:
+    radial-gradient(ellipse 45% 38% at 15% 63%, rgb(var(--fluid-rose) / .34), transparent),
+    radial-gradient(ellipse 49% 38% at 81% 46%, rgb(var(--fluid-blue) / .32), transparent);
+}
+@media (max-width: 800px) {
+  .gin-opening.fluid-hero { --fluid-bleed: 5vw; }
+}
