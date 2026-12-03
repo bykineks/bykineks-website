@@ -38,7 +38,14 @@ header{display:flex;justify-content:space-between;align-items:flex-start}
 .arshila-headline .feat-swsh{font-feature-settings:"swsh" 1}
 .arshila-headline .feat-ss06{font-feature-settings:"ss06" 1}
 .arshila-headline .feat-dlig{font-feature-settings:"dlig" 1}
-.arshila-headline .feat-fina{font-feature-settings:"fina" 1}
+/* Explicit cmap mapping of A.fina from Arshila-VF, preserving all three axes. */
+@font-face {
+  font-family: ArshilaHeroFinal;
+  src: url("../assets/fonts/Arshila-HeroFinal.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.arshila-headline .hero-final { font-family: ArshilaHeroFinal; }
 @keyframes arshilaMorph{0%{font-variation-settings:"wght" 900,"wdth" 100,"ital" 0}20%{font-variation-settings:"wght" 300,"wdth" 100,"ital" 0}40%{font-variation-settings:"wght" 300,"wdth" 75,"ital" 0}60%{font-variation-settings:"wght" 550,"wdth" 125,"ital" 0}80%{font-variation-settings:"wght" 900,"wdth" 125,"ital" 1}100%{font-variation-settings:"wght" 900,"wdth" 100,"ital" 0}}.tagline{max-width:680px;margin:0 auto 10px;font-family:KineksCompactUI,Arial,sans-serif;font-size:15px;line-height:1.38;font-weight:400}
 .intro-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(45px,6vw,90px);padding:34px 0 55px}.kicker{font-size:10px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;margin-bottom:12px}.copy{font-size:15px;line-height:1.5;max-width:720px}.copy p{margin:0 0 17px}.font-info{display:grid;grid-template-columns:repeat(2,1fr);gap:25px 22px}.info-item{border-top:1px solid var(--arshila-111);padding-top:12px}.info-item span{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.09em;color:var(--arshila-777);margin-bottom:10px}.info-item strong{font-size:20px;font-weight:400;line-height:1.1}
 .system-section,.matrix-section,.glyph-section,.language-section{padding:52px 0 0}.section-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1.5px solid var(--arshila-111);padding-top:16px;margin-bottom:25px}.system-count{font-size:11px;color:var(--arshila-777)}.variable-playground{margin-top:4px}.live-specimen{font-family:ArshilaVariable,sans-serif;font-size:50px;line-height:1.2;letter-spacing:0;padding:62px 0 52px;outline:none;cursor:text;overflow-wrap:break-word;will-change:font-variation-settings}.variable-controls{display:grid;grid-template-columns:auto auto repeat(3,minmax(100px,1fr));gap:18px;align-items:end;padding:16px 0 4px;border-top:1px solid var(--arshila-bbb);position:sticky;top:0;z-index:30;background:var(--arshila-fff)}.icon-control{width:34px;height:34px;padding:0;border:0;border-radius:50%;background:var(--arshila-080808);color:var(--arshila-fff);font:inherit;font-size:14px;cursor:pointer;display:flex;align-items:center;justify-content:center}.icon-control:hover{opacity:.72}.axis-control{min-width:0}.axis-control label{display:flex;justify-content:space-between;align-items:baseline;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--arshila-777);margin-bottom:8px}.axis-control output{font-size:10px;color:var(--arshila-111);letter-spacing:0}.axis-control input[type=range]{width:100%;margin:0;accent-color:var(--arshila-080808);cursor:pointer}.specimen-controls{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:18px 28px;align-items:end;margin-top:22px;border-bottom:1px solid var(--arshila-bbb);padding-bottom:20px;position:sticky;top:68px;z-index:29;background:var(--arshila-fff);padding-top:10px}.specimen-control{min-width:0}.control-heading{display:flex;align-items:center;gap:7px;margin-bottom:9px}.control-heading label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.09em;color:var(--arshila-777)}.control-heading input[type=number]{width:68px;border:0;border-bottom:1px solid var(--arshila-111);border-radius:0;padding:0 0 2px;font:inherit;font-size:12px;font-weight:600;background:var(--arshila-fff);outline:none}.control-heading span{font-size:10px;color:var(--arshila-777)}.specimen-control input[type=range]{width:100%;margin:0;accent-color:var(--arshila-080808);cursor:pointer}.reset-button{border:1px solid var(--arshila-bbb);background:var(--arshila-fff);padding:7px 10px;font:inherit;font-size:11px;font-weight:600;cursor:pointer;white-space:nowrap}.reset-button:hover{background:var(--arshila-080808);color:var(--arshila-fff);border-color:var(--arshila-080808)}.specimen-note{font-size:10px;color:var(--arshila-777);border-top:1px solid var(--arshila-bbb);padding-top:10px}.feature-section{margin-top:30px}.feature-head{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--arshila-bbb);padding-top:12px;margin-bottom:10px;position:sticky;top:166px;z-index:28;background:var(--arshila-fff);padding-bottom:10px}.feature-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px 10px}.feature-toggle{width:100%;min-height:42px;padding:9px 11px;border:0;border-radius:16px;background:var(--arshila-f1f1f1);color:var(--arshila-111);display:flex;align-items:center;justify-content:space-between;gap:14px;text-align:left;font:inherit;font-size:11px;cursor:pointer;transition:background .15s ease,color .15s ease}.feature-toggle:hover{background:var(--arshila-e8e8e8)}.feature-toggle span{min-width:0}.feature-toggle b{font-weight:500}.feature-toggle i{width:38px;height:22px;border-radius:999px;background:var(--arshila-d5d5d5);position:relative;flex:0 0 auto}.feature-toggle i::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--arshila-666);transition:transform .16s ease,background .16s ease}.feature-toggle.is-on{background:var(--arshila-2b2b2b);color:var(--arshila-fff)}.feature-toggle.is-on i{background:var(--arshila-efff32)}.feature-toggle.is-on i::after{transform:translateX(16px);background:var(--arshila-111)}
@@ -564,8 +571,6 @@ h2.kicker{margin-top:0}.glyph-overview-title{margin:0}.hero{position:relative}
   --fluid-opacity: .68;
   --fluid-speed: .53;
   --fluid-blur: 3px;
-  --fluid-slope: .49;
-  --fluid-phase: 1.7;
 }
 html[data-theme="dark"] .hero.fluid-hero {
   --fluid-rose: 199 105 111;
@@ -576,8 +581,8 @@ html[data-theme="dark"] .hero.fluid-hero {
 }
 .hero.fluid-hero .fluid-hero-art::before {
   background:
-    radial-gradient(ellipse 53% 34% at 15% 33%, rgb(var(--fluid-violet) / .35), transparent),
-    radial-gradient(ellipse 56% 30% at 87% 69%, rgb(var(--fluid-blue) / .45), transparent);
+    radial-gradient(ellipse 53% 34% at 33% 52%, rgb(var(--fluid-violet) / .35), transparent),
+    radial-gradient(ellipse 56% 30% at 65% 57%, rgb(var(--fluid-blue) / .45), transparent);
 }
 @media (max-width: 800px) {
   .hero.fluid-hero { --fluid-bleed: 5vw; }
