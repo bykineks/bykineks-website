@@ -513,3 +513,31 @@ html[data-theme="dark"] #variable :is(.alvera-tester-modes button,#playVariable)
   #variable .alvera-tester-tools { visibility: visible; opacity: 1; }
   #variable .alvera-tools-toggle { display: none; }
 }
+
+.alvera-hero.fluid-hero {
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 0 113 103;
+  --fluid-violet: 56 143 118;
+  --fluid-blue: 43 108 151;
+  --fluid-mint: 117 146 151;
+  --fluid-opacity: .72;
+  --fluid-intensity: .9;
+  --fluid-speed: .65;
+  --fluid-blur: 0px;
+  --fluid-grain: 0;
+}
+html[data-theme="dark"] .alvera-hero.fluid-hero {
+  --fluid-rose: 133 230 175;
+  --fluid-violet: 96 175 146;
+  --fluid-blue: 78 147 177;
+  --fluid-mint: 104 137 163;
+  --fluid-opacity: .78;
+}
+.alvera-hero .fluid-hero-art::before {
+  background: radial-gradient(circle, rgb(var(--fluid-blue) / .32) 1px, transparent 1.6px) center / 19px 19px;
+  mask-image: radial-gradient(ellipse 68% 42%, black, transparent);
+}
+.alvera-hero .fluid-hero-art.is-rendered::before { opacity: 0; }
+@media (max-width: 800px) {
+  .alvera-hero.fluid-hero { --fluid-bleed: 5vw; }
+}

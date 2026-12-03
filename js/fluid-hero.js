@@ -6,6 +6,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   const context = canvas?.getContext('2d', { alpha: true });
   if (!context) return;
 
+  const matrix = hero.dataset.fluidShape === "matrix";
   const bloom = hero.dataset.fluidShape === "bloom";
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const target = { x: 0, y: 0 };
@@ -113,6 +114,30 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.globalAlpha = 1;
     art.classList.add('is-rendered');
     sync();
+  }
+
+  function drawMatrix(width, height, dx, dy) {
+    const pitch = Math.max(12, width / 44);
+    const scale = Math.min(width, height);
+    const centerX = width * (.5 + dx * .28);
+    const centerY = height * (.53 + dy * .26);
+    const colors = palette.map(color => 'rgb(' + color.map(Math.round).join(',') + ')');
+    for (let y = height % pitch / 2; y < height; y += pitch) {
+      for (let x = width % pitch / 2; x < width; x += pitch) {
+        const distance = Math.hypot(x - centerX, y - centerY) / scale;
+        const vertical = 1 - Math.min(1, Math.abs(y / height - .53) * 2.1);
+        // Give each cell a stable phase so nearby pixels flicker independently.
+        const seed = Math.sin(x / pitch * 127.1 + y / pitch * 311.7) * 43758.5453;
+        const phase = seed - Math.floor(seed);
+        const shimmer = .5 + .5 * Math.sin(time * (1.8 + phase * 3) + phase * Math.PI * 2);
+        const proximity = Math.exp(-distance * distance * 24);
+        const pulse = proximity * Math.max(0, (shimmer - .67) / .33) ** 2;
+        const size = pitch * (pulse > .58 ? .44 : pulse > .2 ? .27 : .085);
+        context.fillStyle = colors[Math.floor(phase * colors.length)];
+        context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
+        context.fillRect(x - size / 2, y - size / 2, size, size);
+      }
+    }
   }
 
   function drawBloom(color, index, width, height, dx, dy) {
