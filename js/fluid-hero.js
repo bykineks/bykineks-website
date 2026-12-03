@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const blocks = hero.dataset.fluidShape === "blocks";
   const bloom = hero.dataset.fluidShape === "bloom";
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const target = { x: 0, y: 0 };
@@ -74,7 +75,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    palette.forEach((color, index) => {
+    if (blocks) drawBlocks(width, height, dx, dy);
+    else palette.forEach((color, index) => {
       color.forEach((channel, i) => { color[i] += (settings.colors[index][i] - channel) * mix; });
       if (bloom) {
         drawBloom(color, index, width, height, dx, dy);
@@ -137,6 +139,32 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawBlocks(width, height, dx, dy) {
+    const tile = Math.min(width * .165, height * .30);
+    const pointerX = width * (.5 + dx * .5);
+    const pointerY = height * (.5 + dy * .5);
+    const tiles = [
+      [-2.38, -1.03, 1.26, 1.71, 0],
+      [-.94, -1.14, 1.88, .79, 1],
+      [-.94, -.17, .78, 1.31, 2],
+      [.02, -.17, 1.31, 1.31, 0],
+      [1.51, -.88, .87, 1.05, 3]
+    ];
+
+    for (const [column, row, columns, rows, color] of tiles) {
+      const x = width * .5 + column * tile;
+      const y = height * .5 + row * tile;
+      const offsetX = x + columns * tile / 2 - pointerX;
+      const offsetY = y + rows * tile / 2 - pointerY;
+      const proximity = Math.exp(-Math.hypot(offsetX, offsetY) / tile);
+      const axis = columns > rows ? 'x' : 'y';
+      const travel = tile * .55 * proximity * (axis === 'x' ? dx : dy);
+      context.fillStyle = 'rgb(' + palette[color].map(Math.round).join(',') + ')';
+      context.globalAlpha = (.61 + proximity * .30) * intensity;
+      context.fillRect(x + (axis === 'x' ? travel : 0), y + (axis === 'y' ? travel : 0), columns * tile, rows * tile);
     }
   }
 
