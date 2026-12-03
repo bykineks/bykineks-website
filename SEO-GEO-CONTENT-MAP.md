@@ -27,7 +27,8 @@ This document maps real search / AI-answer intents to the strongest existing Byk
 | transitional serif and sans superfamily | `/bia/` | `/labs/bia/`, `/blog/what-is-a-type-system/` | Strong product / experimental support |
 | Gothic Sans / architectural display typeface | `/caelia/` | future Caelia design article | Strong product page, content gap |
 | geometric sans with Latin, Greek and Cyrillic | `/avita/` | future multilingual sans article | Strong product page, content gap |
-| modern serif with extensive OpenType features | `/arshila/` | future OpenType article | Strong product page, content gap |
+| modern serif with extensive OpenType features | `/arshila/` | `/blog/arshila-font-uses/` | Product facts and practical applications; dedicated OpenType deep dive remains a future opportunity |
+| fashion serif, magazine headline font, book-cover typography | `/blog/arshila-font-uses/` | `/arshila/` | Arshila use cases with existing application concepts and practical limits |
 | condensed geometric sans with interlocking capitals | `/bilgen/` | `/labs/bilgen/` | Product schema and Interlock tester |
 | Art Nouveau serif typeface | `/neela/` | future revival / Art Nouveau article | Product coverage, schema pending |
 | calligraffiti display script | `/gin/` | future lettering-to-type article | Product coverage, schema pending |
@@ -37,6 +38,17 @@ This document maps real search / AI-answer intents to the strongest existing Byk
 | fonts for skincare and perfume branding | `/blog/fonts-for-skincare-and-perfume-branding/` | `/bia/`, `/labs/bia/`, `/blog/what-is-a-type-system/` | Practical evaluation criteria and two existing Bia packaging concepts |
 
 ## Published query-oriented content
+
+### Arshila applications: fashion editorial, book covers and identity
+
+**Published**: 2026-12-03 — `/blog/arshila-font-uses/`
+
+Answers where Arshila is suitable and why: high contrast, unbracketed serif construction, proportions and OpenType choices. Primary applications are fashion editorials, magazine headlines, book covers and visual identities; music packaging and invitations are supporting uses. Existing public mockups are explicitly application studies, not client commissions. No unsupported historical classification, language certification or ranking claims.
+
+**Implemented relationships**: Blog index/schema, sitemap and llms.txt → article; article → Arshila, Bia and exact MyFonts collection; Arshila fashion/book gallery captions → relevant article sections.
+
+**Editorial pattern for future releases**: one substantive companion article answering suitable uses, design reasons, verified visual examples and limitations. Adapt the angle to each family; avoid identical keyword pages.
+
 
 ### Typeface family vs superfamily vs type system
 
@@ -175,7 +187,7 @@ Focus on design consistency, script-specific conventions, spacing, language supp
 - Bilgen product ↔ Bilgen Labs experiment.
 - Kineks Symbols ↔ future symbol-system article.
 - Avita / Caelia ↔ future multilingual typography article.
-- Arshila ↔ future OpenType article.
+- Arshila ↔ use-case article; a deeper OpenType article remains optional.
 
 Links should be placed where the relationship is contextually useful. Avoid adding generic "related links" solely to increase internal-link count.
 
