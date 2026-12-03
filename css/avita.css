@@ -222,3 +222,30 @@ html[data-theme="dark"] { --avita-paper:#151515; }
   #system .avita-tools { visibility:visible; }
   #system .avita-tools-toggle { display:none; }
 }
+
+.avita-opening.fluid-hero {
+  --fluid-bleed: 5.35vw;
+  --fluid-rose: 221 116 80;
+  --fluid-violet: 220 172 66;
+  --fluid-blue: 162 101 157;
+  --fluid-mint: 239 148 101;
+  --fluid-opacity: .66;
+  --fluid-blur: clamp(2px, .45vw, 7px);
+  --fluid-grain: 0;
+}
+html[data-theme="dark"] .avita-opening.fluid-hero {
+  --fluid-rose: 203 94 64;
+  --fluid-violet: 206 152 52;
+  --fluid-blue: 152 83 144;
+  --fluid-mint: 215 129 85;
+  --fluid-opacity: .74;
+}
+.avita-opening .fluid-hero-art::before {
+  background:
+    radial-gradient(circle closest-side at 24% 55%, rgb(var(--fluid-rose) / .53) 80%, transparent),
+    radial-gradient(circle closest-side at 73% 37%, rgb(var(--fluid-violet) / .44) 80%, transparent);
+}
+.avita-opening .fluid-hero-art.is-rendered::before { opacity: 0; }
+@media (max-width: 800px) {
+  .avita-opening.fluid-hero { --fluid-bleed: 5vw; }
+}

@@ -7,6 +7,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   if (!context) return;
 
   const matrix = hero.dataset.fluidShape === "matrix";
+  const orbit = hero.dataset.fluidShape === "orbit";
   const blocks = hero.dataset.fluidShape === "blocks";
   const bloom = hero.dataset.fluidShape === "bloom";
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -75,7 +76,8 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.clearRect(0, 0, width, height);
     const dx = position.x * settings.sensitivity;
     const dy = position.y * settings.sensitivity;
-    if (blocks) drawBlocks(width, height, dx, dy);
+    if (orbit) drawOrbit(width, height, dx, dy);
+    else if (blocks) drawBlocks(width, height, dx, dy);
     else palette.forEach((color, index) => {
       color.forEach((channel, i) => { color[i] += (settings.colors[index][i] - channel) * mix; });
       if (bloom) {
@@ -139,6 +141,27 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
         context.globalAlpha = vertical * (.055 + pulse * .945) * intensity;
         context.fillRect(x - size / 2, y - size / 2, size, size);
       }
+    }
+  }
+
+  function drawOrbit(width, height, dx, dy) {
+    const unit = Math.min(width, height);
+    const discs = [
+      [.19, .56, .24, 0],
+      [.71, .37, .28, 1],
+      [.63, .71, .16, 2],
+      [.91, .68, .12, 3]
+    ];
+    for (const [x, y, radius, index] of discs) {
+      const angle = time * .67 + index * 2.1;
+      const centerX = width * x + unit * (Math.cos(angle) * .055 + dx * (.08 + index * .025));
+      const centerY = height * y + unit * (Math.sin(angle) * .057 + dy * (.08 + index * .025));
+      const tint = palette[index].map(Math.round).join(',');
+      context.fillStyle = 'rgb(' + tint + ')';
+      context.globalAlpha = (.53 + index % 2 * .08) * intensity;
+      context.beginPath();
+      context.arc(centerX, centerY, radius * unit, 0, Math.PI * 2);
+      context.fill();
     }
   }
 
