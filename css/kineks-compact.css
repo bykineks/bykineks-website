@@ -424,6 +424,7 @@ html[data-theme="dark"] #system :is(.kc-tester-modes button,#playVariable)[aria-
   --kc-plane-cool: 101 135 171;
   --kc-plane-warm: 167 157 92;
   --kc-pressure: 0%;
+  filter: blur(clamp(12px, 1.8vw, 30px));
   position: absolute;
   inset: 0 calc(-1 * var(--kc-hero-bleed));
   overflow: hidden;
@@ -433,7 +434,6 @@ html[data-theme="dark"] #system :is(.kc-tester-modes button,#playVariable)[aria-
 .kc-hero-planes span {
   position: absolute;
   inset: 13% -5%;
-  filter: blur(clamp(10px, 1.5vw, 24px));
   transition: transform 480ms ease-out;
 }
 .kc-hero-planes span:first-child {
