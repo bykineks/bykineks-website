@@ -228,3 +228,42 @@ html[data-theme="dark"] { --dareva-paper:#151515; --dareva-strong:#eeede8; --dar
   #system .dareva-tools { visibility:visible; }
   #system .dareva-tools-toggle { display:none; }
 }
+
+.dareva-opening {
+  --dareva-hero-bleed: 5.35vw;
+  isolation: isolate;
+}
+.dareva-opening .product-title { position: relative; z-index: 1; }
+.dareva-print {
+  --print-shadow: 81 105 127;
+  --print-warm: 181 132 89;
+  --print-x: 62%;
+  --print-y: 54%;
+  position: absolute;
+  inset: 0 calc(-1 * var(--dareva-hero-bleed));
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse at var(--print-x) var(--print-y), rgb(var(--print-warm) / .32), transparent 58%),
+    radial-gradient(ellipse at 16% 64%, rgb(var(--print-shadow) / .29), transparent 71%);
+  mask-image: linear-gradient(transparent, #000 17%, #000 80%, transparent);
+}
+html[data-theme="dark"] .dareva-print {
+  --print-shadow: 119 148 185;
+  --print-warm: 196 149 103;
+}
+.dareva-print::before,
+.dareva-print::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, rgb(var(--print-shadow) / .6) 24%, transparent 53%) 0 0 / 3px 3px;
+  mask-image: radial-gradient(ellipse 65% 60% at var(--print-x) var(--print-y), transparent 18%, #000 75%);
+}
+.dareva-print::after {
+  background: radial-gradient(circle, rgb(var(--print-warm) / .5) 20%, transparent 57%) 0 0 / 6px 6px;
+  mask-image: radial-gradient(ellipse 30% 37% at var(--print-x) var(--print-y), #000 18%, transparent 100%);
+}
+@media (max-width: 800px) {
+  .dareva-opening { --dareva-hero-bleed: 5vw; }
+}
