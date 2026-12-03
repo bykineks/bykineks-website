@@ -6,6 +6,7 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
   const context = canvas?.getContext('2d', { alpha: true });
   if (!context) return;
 
+  const bloom = hero.dataset.fluidShape === "bloom";
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const target = { x: 0, y: 0 };
   const position = { x: 0, y: 0 };
@@ -74,6 +75,10 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     const dy = position.y * settings.sensitivity;
     palette.forEach((color, index) => {
       color.forEach((channel, i) => { color[i] += (settings.colors[index][i] - channel) * mix; });
+      if (bloom) {
+        drawBloom(color, index, width, height, dx, dy);
+        return;
+      }
       const gradient = context.createLinearGradient(0, height * .72, width, height * .3);
       const tint = color.map(Math.round).join(',');
       const accent = palette[(index + 1) % palette.length].map(Math.round).join(',');
@@ -108,6 +113,26 @@ document.querySelectorAll('.fluid-hero').forEach(hero => {
     context.globalAlpha = 1;
     art.classList.add('is-rendered');
     sync();
+  }
+
+  function drawBloom(color, index, width, height, dx, dy) {
+    const angle = time * .46 + index * Math.PI / 2;
+    const radius = Math.min(width * .49, height * .36);
+    context.save();
+    context.translate(
+      width * (.5 + dx * .15 + Math.cos(angle) * .13),
+      height * (.52 + dy * .13 + Math.sin(angle) * .11)
+    );
+    context.rotate(-.48 + Math.sin(angle) * .18 + dx * .22);
+    context.scale(1.48, .78 + Math.cos(angle) * .14);
+    const glow = context.createRadialGradient(-radius * .23, -radius * .12, 0, 0, 0, radius);
+    const tint = color.map(Math.round).join(',');
+    glow.addColorStop(0, 'rgba(' + tint + ',' + (.77 * intensity) + ')');
+    glow.addColorStop(.43, 'rgba(' + tint + ',' + (.42 * intensity) + ')');
+    glow.addColorStop(1, 'rgba(' + tint + ',0)');
+    context.fillStyle = glow;
+    context.fillRect(-radius, -radius, radius * 2, radius * 2);
+    context.restore();
   }
 
   function sync() {
