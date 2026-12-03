@@ -20,7 +20,7 @@
 <meta name="twitter:description" content="Explore Dareva, a neo-humanist sans serif in 36 styles. Try its Micro, Text and Display optical sizes, and browse its glyphs.">
 <meta name="twitter:image" content="https://bykineks.com/assets/images/dareva-neo-humanist-sans-optical-size-typeface-digital-reading.webp">
 <link rel="stylesheet" href="/css/kineks.css?v=shared-layout-restore-1">
-<link rel="stylesheet" href="/css/dareva.css?v=dareva-clean-hero-1">
+<link rel="stylesheet" href="/css/dareva.css?v=print-hero-1">
 <!-- GEO:PRODUCT-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -104,7 +104,10 @@
 </header>
 
 <main class="product">
-<section class="dareva-opening"><h1 class="product-title">Dareva</h1></section>
+<section class="dareva-opening" aria-labelledby="dareva-title">
+  <div class="dareva-print" aria-hidden="true"></div>
+  <h1 class="product-title" id="dareva-title">Dareva</h1>
+</section>
 
 <section class="top-grid about-layout" id="about-dareva">
 <div>
@@ -936,5 +939,6 @@
 </div>
 
 <script src="/js/dareva.js?v=dareva-format-1"></script>
+<script src="/js/dareva-hero.js?v=1" defer></script>
 </body>
 </html>
