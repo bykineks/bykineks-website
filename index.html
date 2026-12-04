@@ -22,7 +22,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<link rel="stylesheet" href="css/home.css?v=home-menu-17">
+<link rel="stylesheet" href="css/home.css?v=home-menu-19">
 <!-- GEO:HOME-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -84,16 +84,16 @@
   </a>
 
   <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
-  <details class="home-menu">
-    <summary aria-label="Menu"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></summary>
-    <nav aria-label="Primary navigation">
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
     <a href="#fonts">Fonts</a>
     <a href="blog/">Blogs</a>
     <a href="labs/">Labs</a>
     <a href="/about/">About</a>
     <a href="/contact/">Contact</a>
     </nav>
-  </details>
+  </div>
 
 </header>
 
@@ -468,11 +468,15 @@
 
 <footer class="bottom">
   <nav class="information" aria-label="Footer">
-    <a href="/about/">About</a>
-    <a href="/contact/">Contact Us</a>
-    <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
-    <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
-    <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
   </nav>
   <div class="footer-meta">
     <div class="brand">BYKINEKS</div>
@@ -497,16 +501,24 @@
   });
 
   const homeMenu = document.querySelector('.home-menu');
-  const homeMenuButton = homeMenu.querySelector('summary');
-  homeMenu.querySelector('nav').addEventListener('click', event => {
-    if (event.target.closest('a')) homeMenu.open = false;
+  const homeMenuButton = homeMenu.querySelector('button');
+  const homeMenuNav = homeMenu.querySelector('nav');
+
+  function setHomeMenuOpen(open) {
+    homeMenuButton.setAttribute('aria-expanded', String(open));
+    homeMenuNav.hidden = !open;
+  }
+
+  homeMenuButton.addEventListener('click', () => setHomeMenuOpen(homeMenuNav.hidden));
+  homeMenuNav.addEventListener('click', event => {
+    if (event.target.closest('a')) setHomeMenuOpen(false);
   });
   document.addEventListener('click', event => {
-    if (homeMenu.open && !homeMenu.contains(event.target)) homeMenu.open = false;
+    if (!homeMenuNav.hidden && !homeMenu.contains(event.target)) setHomeMenuOpen(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && homeMenu.open) {
-      homeMenu.open = false;
+    if (event.key === 'Escape' && !homeMenuNav.hidden) {
+      setHomeMenuOpen(false);
       homeMenuButton.focus();
     }
   });
