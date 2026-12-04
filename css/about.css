@@ -4,7 +4,7 @@
 @font-face{font-family:KineksCompact;src:url("../assets/fonts/KineksCompact-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
 :root{--black:#080808;--yellow:#f2d400}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--black);font-family:KineksCompact,Arial,sans-serif}a{color:inherit;text-decoration:none}img{display:block;max-width:100%}
-.page{min-height:100vh;padding:28px 5.35vw 28px;display:flex;flex-direction:column}
+.page{min-height:100vh;--page-gutter:5.35vw;padding:28px var(--page-gutter) 0;display:flex;flex-direction:column}
 header{display:flex;align-items:flex-start;justify-content:space-between}.logo{display:block;width:62px}.logo img{display:block;width:100%;height:auto}.nav{display:flex;gap:30px;font-size:12px;font-weight:600;line-height:1;padding-top:4px}.nav a:hover{text-decoration:underline;text-underline-offset:4px}
 .about-head{padding-top:53px;padding-bottom:48px;border-bottom:2px solid var(--black)}
 .kicker{font-size:12px;font-weight:700;letter-spacing:.04em;margin-bottom:13px}
@@ -20,8 +20,7 @@ header{display:flex;align-items:flex-start;justify-content:space-between}.logo{d
 .timeline-image{display:flex;align-items:flex-start;justify-content:center;height:120px}.timeline-image img{max-width:210px;max-height:115px;width:auto;object-fit:contain}
 .foundry{padding:38px 0 45px;border-bottom:2px solid var(--black);text-align:center}.foundry h2{font-size:clamp(38px,4.8vw,68px);line-height:.87;letter-spacing:-.065em;margin:0 0 15px}.foundry p{font-size:11px;line-height:1.14;max-width:760px;margin:0 auto}
 .founder{display:grid;grid-template-columns:230px 1fr;gap:38px;padding:25px 0 28px;border-bottom:2px solid var(--black);align-items:start}.founder-photo img{width:100%;aspect-ratio:1/1;object-fit:cover}.founder-info .name{font-size:21px;font-weight:700;line-height:1;margin-bottom:3px}.founder-info .role{font-size:9px;margin-bottom:15px}.founder-info p{font-size:10px;line-height:1.23;margin:0;max-width:850px}
-.bottom{margin-top:auto;padding-top:55px;display:flex;justify-content:space-between;align-items:flex-end}.information{font-size:10px;line-height:1.55}.information strong{display:block;font-size:11px;line-height:1;margin-bottom:4px}.information a{display:block;width:max-content}.information a:hover{text-decoration:underline;text-underline-offset:3px}.copyright{text-align:right}.copyright .brand{font-size:26px;font-weight:700;letter-spacing:-.055em;line-height:.9}.copyright .copy{font-size:9px;line-height:1;margin-top:4px}
-@media(max-width:800px){.page{padding:20px 5vw 24px}.logo{width:55px}.nav{gap:14px;font-size:11px}.about-head{padding-top:45px}.about-head h1{font-size:56px;line-height:.94}.journey{padding-top:30px}.timeline-item{grid-template-columns:55px 25px 1fr;gap:12px;min-height:135px}.year{text-align:left}.timeline-image{display:none}.timeline-copy h3{font-size:20px}.foundry h2{font-size:40px}.founder{grid-template-columns:120px 1fr;gap:20px}.founder-info p{font-size:9px}.bottom{padding-top:50px}.copyright .brand{font-size:22px}}
+@media(max-width:800px){.page{--page-gutter:5vw;padding:20px var(--page-gutter) 0}.logo{width:55px}.nav{gap:14px;font-size:11px}.about-head{padding-top:45px}.about-head h1{font-size:56px;line-height:.94}.journey{padding-top:30px}.timeline-item{grid-template-columns:55px 25px 1fr;gap:12px;min-height:135px}.year{text-align:left}.timeline-image{display:none}.timeline-copy h3{font-size:20px}.foundry h2{font-size:40px}.founder{grid-template-columns:120px 1fr;gap:20px}.founder-info p{font-size:9px}}
 
 
 /* Responsive type scale — shared tuning */
@@ -78,7 +77,7 @@ header{display:flex;align-items:flex-start;justify-content:space-between}.logo{d
   max-width:850px;
 }
 @media(max-width:800px){
-  .page{padding:18px 5vw 24px}
+  .page{padding:18px var(--page-gutter) 0}
   .logo{width:48px}
   .nav{gap:12px;font-size:10.5px}
   .about-head{padding-top:48px}
@@ -117,8 +116,6 @@ header{display:flex;align-items:flex-start;justify-content:space-between}.logo{d
   .founder-info .name{font-size:26px}
   .founder-info .role{font-size:10px}
   .founder-info p{font-size:11px;line-height:1.35}
-  .bottom{padding-top:48px}
-  .copyright .brand{font-size:22px}
 }
 @media(max-width:370px){
   .nav{gap:9px;font-size:10px}
