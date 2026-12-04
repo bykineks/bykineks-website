@@ -681,7 +681,7 @@ header{
 .bottom{
   margin-block-start:clamp(10px,2vw,24px);
   margin-inline:calc(-1 * var(--page-gutter));
-  padding:clamp(40px,7vw,88px) var(--page-gutter) clamp(24px,4vw,52px);
+  padding:clamp(20px,3vw,40px) var(--page-gutter) clamp(16px,2vw,28px);
   display:grid;
   justify-items:center;
   background:#000;
@@ -706,7 +706,7 @@ html[data-theme="dark"] .bottom{
   grid-template-columns:1fr auto 1fr;
   align-items:center;
   gap:12px 24px;
-  margin-top:clamp(40px,7vw,100px);
+  margin-top:clamp(10px,2vw,28px);
 }
 
 .bottom .brand{
@@ -732,23 +732,30 @@ html[data-theme="dark"] .bottom{
   color:color-mix(in srgb,currentColor 76%,transparent);
 }
 
+.bottom .footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  column-gap:inherit;
+}
+
 @media(max-width:650px){
-  .bottom{padding-block:28px 24px}
+  .bottom{padding:20px max(20px,var(--page-gutter)) 22px}
   .bottom .information{
     display:grid;
-    grid-template-columns:repeat(6,minmax(0,1fr));
-    column-gap:0;
-    width:min(100%,320px);
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:100%;
+    column-gap:16px;
   }
-  .bottom .information a{
-    grid-column:span 2;
-    justify-self:center;
+  .bottom .footer-links{
+    flex-direction:column;
+    align-items:flex-start;
   }
-  .bottom .information a:nth-last-child(-n+2){grid-column:span 3}
   .footer-meta{
-    grid-template-columns:1fr auto;
-    margin-top:22px;
-    gap:4px 16px;
+    grid-template-columns:minmax(0,1fr) auto;
+    margin-top:14px;
+    padding-top:8px;
+    border-top:1px solid color-mix(in srgb,currentColor 28%,transparent);
+    gap:2px 16px;
   }
   .bottom .copy{grid-column:1 / -1;text-align:left}
 }
@@ -1245,29 +1252,31 @@ header.home-header {
   z-index: 5;
 }
 .home-menu { position: relative; padding-inline-end: 44px; min-height: 44px; }
-.home-menu summary {
+.home-menu-toggle {
   position: absolute;
   inset: 0 0 auto auto;
   display: grid;
   place-items: center;
   width: 44px;
   height: 44px;
-  list-style: none;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
   cursor: pointer;
 }
-.home-menu summary::-webkit-details-marker { display: none; }
 .home-menu-icon { display: block; fill: currentColor; }
 .home-menu-icon rect { transform-box: fill-box; transform-origin: center; }
-.home-menu[open] .home-menu-icon rect:first-child { transform: translateY(6px) rotate(45deg); }
-.home-menu[open] .home-menu-icon rect:nth-child(2) { opacity: 0; }
-.home-menu[open] .home-menu-icon rect:last-child { transform: translateY(-6px) rotate(-45deg); }
+.home-menu-toggle[aria-expanded="true"] .home-menu-icon rect:first-child { transform: translateY(6px) rotate(45deg); }
+.home-menu-toggle[aria-expanded="true"] .home-menu-icon rect:nth-child(2) { opacity: 0; }
+.home-menu-toggle[aria-expanded="true"] .home-menu-icon rect:last-child { transform: translateY(-6px) rotate(-45deg); }
 .home-menu nav {
   padding-inline-end: 12px;
   display: flex;
   align-items: center;
   gap: clamp(14px, 2.5vw, 38px);
 }
-.home-menu:not([open]) nav { display: none; }
+.home-menu nav[hidden] { display: none; }
 :is(.home-menu nav, .bottom .information) a {
   font-family: KineksText, Arial, sans-serif;
   font-size: 13px;
@@ -1301,7 +1310,7 @@ header.home-header {
 .home-header #themeLabel { display: none; }
 @media (max-width: 600px) {
   .home-menu { position: static; }
-  .home-menu summary { inset: 50% 0 auto auto; transform: translateY(-50%); }
+  .home-menu-toggle { inset: 50% 0 auto auto; transform: translateY(-50%); }
   .home-menu nav {
     position: absolute;
     inset: 100% 0 auto;
@@ -1317,7 +1326,7 @@ header.home-header {
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-menu nav a, .bottom a)::after { transition: transform .16s ease-out; }
   .home-menu-icon rect { transition: transform .16s ease, opacity .16s ease; }
-  .home-menu[open] nav a { animation: home-menu-enter .16s ease-out both; }
+  .home-menu nav:not([hidden]) a { animation: home-menu-enter .16s ease-out both; }
   .home-menu nav a:nth-last-child(2) { animation-delay: 24ms; }
   .home-menu nav a:nth-last-child(3) { animation-delay: 48ms; }
   .home-menu nav a:nth-last-child(4) { animation-delay: 72ms; }
