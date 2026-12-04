@@ -684,13 +684,13 @@ header{
   padding:clamp(20px,3vw,40px) var(--page-gutter) clamp(16px,2vw,28px);
   display:grid;
   justify-items:center;
-  background:#000;
-  color:#fff;
+  background:#efeeeb;
+  color:#151515;
 }
 
 html[data-theme="dark"] .bottom{
-  background:#fff;
-  color:#000;
+  background:#242423;
+  color:#eeede8;
 }
 
 .bottom .information{
@@ -1309,19 +1309,20 @@ header.home-header {
 .home-header .theme-icon { font-size: 26px; }
 .home-header #themeLabel { display: none; }
 @media (max-width: 600px) {
-  .home-menu { position: static; }
-  .home-menu-toggle { inset: 50% 0 auto auto; transform: translateY(-50%); }
+  header.home-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 44px 44px;
+  }
+  .home-menu { display: contents; }
+  .home-menu-toggle { position: static; }
   .home-menu nav {
-    position: absolute;
-    inset: 100% 0 auto;
+    grid-column: 1 / -1;
     justify-content: space-between;
     flex-wrap: wrap;
-    gap: 0 12px;
+    gap: 0 8px;
     padding: 4px 0;
-    background: #fff;
     border-bottom: 1px solid color-mix(in srgb, currentColor 22%, transparent);
   }
-  html[data-theme="dark"] .home-menu nav { background: #151515; }
 }
 @media (prefers-reduced-motion: no-preference) {
   :is(.home-menu nav a, .bottom a)::after { transition: transform .16s ease-out; }
