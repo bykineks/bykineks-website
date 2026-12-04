@@ -22,7 +22,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<link rel="stylesheet" href="css/home.css?v=bilgen-hover-3">
+<link rel="stylesheet" href="css/home.css?v=home-menu-17">
 <!-- GEO:HOME-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -77,20 +77,23 @@
 
 <div class="page">
 
-<header>
+<header class="home-header">
 
   <a class="logo" href="/" aria-label="Bykineks">
     <img src="assets/logo/bykineks.svg" alt="Bykineks">
   </a>
 
-  <nav class="nav" aria-label="Primary navigation">
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <details class="home-menu">
+    <summary aria-label="Menu"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></summary>
+    <nav aria-label="Primary navigation">
     <a href="#fonts">Fonts</a>
     <a href="blog/">Blogs</a>
     <a href="labs/">Labs</a>
     <a href="/about/">About</a>
     <a href="/contact/">Contact</a>
-  </nav>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+    </nav>
+  </details>
 
 </header>
 
@@ -464,42 +467,49 @@
 
 
 <footer class="bottom">
-
-  <div class="information">
-
-    <strong>Information</strong>
-
-    <a href="/about/">About ↗</a>
-    <a href="/contact/">Contact Us ↗</a>
-
-    <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">
-      Pinterest ↗
-    </a>
-
-    <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">
-      Instagram ↗
-    </a>
-
-    <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">
-      LinkedIn ↗
-    </a>
-
-  </div>
-
-
-  <div class="copyright">
-
+  <nav class="information" aria-label="Footer">
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact Us</a>
+    <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+    <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </nav>
+  <div class="footer-meta">
     <div class="brand">BYKINEKS</div>
-
-    <div class="copy">
-      2021–2026 Bykineks. All rights reserved
-    </div>
-
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
   </div>
-
 </footer>
 
 </div>
 
+<script>
+  document.querySelector('.bottom').addEventListener('click', event => {
+    if (!event.target.closest('[data-back-to-top]')) return;
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    document.querySelector('.home-header .logo').focus({ preventScroll: true });
+    if (location.hash === '#top') {
+      history.replaceState(history.state, '', location.pathname + location.search);
+    }
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'instant' : 'smooth' });
+  });
+
+  const homeMenu = document.querySelector('.home-menu');
+  const homeMenuButton = homeMenu.querySelector('summary');
+  homeMenu.querySelector('nav').addEventListener('click', event => {
+    if (event.target.closest('a')) homeMenu.open = false;
+  });
+  document.addEventListener('click', event => {
+    if (homeMenu.open && !homeMenu.contains(event.target)) homeMenu.open = false;
+  });
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && homeMenu.open) {
+      homeMenu.open = false;
+      homeMenuButton.focus();
+    }
+  });
+</script>
 </body>
 </html>
