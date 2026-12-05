@@ -8,7 +8,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:#fff;color:#080808;font-family:KineksText,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input,textarea{font:inherit}
-.page{min-height:100vh;padding:28px 5.35vw 28px;display:flex;flex-direction:column}
+.page{min-height:100vh;--page-gutter:5.35vw;padding:28px var(--page-gutter) 0;display:flex;flex-direction:column}
 header{display:flex;align-items:flex-start;justify-content:space-between}
 .logo{display:block;width:62px}.logo img{display:block;width:100%;height:auto}
 .nav{display:flex;gap:30px;font-size:12px;font-weight:600;line-height:1;padding-top:4px}
@@ -42,16 +42,11 @@ header{display:flex;align-items:flex-start;justify-content:space-between}
 .info-value a:hover{text-decoration:underline;text-underline-offset:3px}
 .info-note{font-size:12px;line-height:1.25;font-weight:500}
 
-.contact-footer{margin-top:auto;padding-top:110px}
-.contact-footer-line{border-top:2px solid #111;padding-top:38px;text-align:center}
-.brand{font-size:34px;font-weight:700;letter-spacing:-.06em;line-height:.9}
-.copy{font-size:9px;margin-top:6px}
-
 @media(max-width:800px){
- .page{padding:20px 5vw 24px}.logo{width:55px}.nav{gap:14px;font-size:11px}
+ .page{--page-gutter:5vw;padding:20px var(--page-gutter) 0}.logo{width:55px}.nav{gap:14px;font-size:11px}
  .contact-main{padding-top:45px}.contact-main h1{font-size:62px;line-height:.93}
  .intro{font-size:14px}.contact-grid{grid-template-columns:1fr;gap:55px;margin-top:52px}
- .section-title{font-size:17px}.contact-footer{padding-top:75px}
+ .section-title{font-size:17px}
 }
 
 
@@ -94,7 +89,7 @@ header{display:flex;align-items:flex-start;justify-content:space-between}
 .info-note{font-size:12px;line-height:1.35}
 
 @media(max-width:800px){
-  .page{padding:18px 5vw 24px}
+  .page{padding:18px var(--page-gutter) 0}
   .logo{width:48px}
   .nav{gap:12px;font-size:10.5px}
 
@@ -151,14 +146,6 @@ header{display:flex;align-items:flex-start;justify-content:space-between}
   .info-label{font-size:9px;margin-bottom:6px}
   .info-value{font-size:13px;line-height:1.25}
   .info-note{font-size:11px;line-height:1.35}
-
-  .contact-footer{
-    padding-top:70px;
-  }
-  .contact-footer-line{
-    padding-top:28px;
-  }
-  .brand{font-size:28px}
 }
 
 @media(max-width:370px){
@@ -183,7 +170,6 @@ html[data-theme="dark"] .field :is(input, textarea):focus {
 }
 html[data-theme="dark"] .send { background: var(--black); color: #151515; }
 html[data-theme="dark"] .info-row { border-color: #555550; }
-html[data-theme="dark"] .contact-footer-line { border-color: var(--black); }
 @media (max-width: 650px) {
   header { align-items: center; }
 }
