@@ -267,3 +267,13 @@ html[data-theme="dark"] .dareva-print {
 @media (max-width: 800px) {
   .dareva-opening { --dareva-hero-bleed: 5vw; }
 }
+
+.page {
+  --page-gutter: 5.35vw;
+  padding-inline: var(--page-gutter);
+  padding-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .page { --page-gutter: 5vw; }
+}
