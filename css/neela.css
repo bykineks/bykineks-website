@@ -235,3 +235,13 @@ html[data-theme="dark"] .neela-hero.fluid-hero {
 @media (max-width: 800px) {
   .neela-hero.fluid-hero { --fluid-bleed: 5vw; }
 }
+
+.page {
+  --page-gutter: 5.35vw;
+  padding-inline: var(--page-gutter);
+  padding-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .page { --page-gutter: 5vw; }
+}
