@@ -18,7 +18,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--caelia-paper,#fff);color:var(--caelia-ink,#080808);font-family:KineksCompactUI,Arial,sans-serif}
 a{color:inherit;text-decoration:none}
 button,input{font-family:inherit}
-.page{min-height:100vh;padding:28px 5.35vw 30px}
+.page{min-height:100vh;--page-gutter:5.35vw;padding:28px var(--page-gutter) 0}
 header{display:flex;justify-content:space-between;align-items:flex-start}
 .logo{width:62px;display:block}.logo img{width:100%;display:block}
 .nav{display:flex;gap:30px;font-size:12px;font-weight:600;padding-top:4px}
@@ -89,7 +89,7 @@ main{padding-top:55px}
 .copyline{font-size:9px;margin-top:5px;font-weight:400;letter-spacing:0}
 
 @media(max-width:800px){
-.page{padding:18px 5vw 24px}.logo{width:48px}.nav{gap:12px;font-size:10.5px}main{padding-top:45px}
+.page{--page-gutter:5vw;padding:18px var(--page-gutter) 0}.logo{width:48px}.nav{gap:12px;font-size:10.5px}main{padding-top:45px}
 .hero{padding-bottom:28px}.caelia-title{font-size:clamp(68px,18vw,120px);line-height:.84;margin-bottom:9px}.tagline{font-size:14px;margin-top:12px}
 .intro-grid{grid-template-columns:1fr;gap:35px;padding-bottom:40px}.copy{font-size:13px}
 .font-info{grid-template-columns:repeat(2,1fr);gap:22px 15px}.info-item strong{font-size:18px}
