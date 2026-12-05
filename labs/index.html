@@ -74,7 +74,7 @@
 *{box-sizing:border-box}
 html,body{margin:0;background:#fff;color:#111}
 body{font-family:"Kineks Compact",Arial,sans-serif}
-.page{min-height:100vh;padding:28px 5.35vw 28px;display:flex;flex-direction:column}
+.page{min-height:100vh;--page-gutter:5.35vw;padding:28px var(--page-gutter) 0;display:flex;flex-direction:column}
 
 header{
   display:flex;
@@ -148,14 +148,7 @@ h1{
 .experiment:hover,.experiment:hover .number,.experiment:hover .family,.experiment:hover .description,.experiment:hover .open,.experiment:hover .lab-title{color:#F2C400}
 
 
-.footer{
-  margin-top:70px;
-  border-top:1.5px solid #111;
-  padding-top:24px;
-  display:flex;
-  justify-content:space-between;
-  align-items:flex-start
-}
+.home-header a,.bottom a{color:inherit;text-decoration:none}
 .info{
   font-size:10px;
   line-height:1.55
@@ -190,18 +183,18 @@ h1{
 }
 
 @media(max-width:800px){
-  .page{padding:18px 5vw 24px}
+  .page{--page-gutter:5vw;padding:18px var(--page-gutter) 0}
   .logo{width:48px}
   .nav{gap:12px;font-size:10.5px}
   .hero{padding-bottom:28px}
   .hero h1{font-size:clamp(68px,18vw,120px);line-height:.84}
-  .footer{display:block}
-  .brand-block{text-align:left;margin-top:22px}
-  .brand{font-size:27px}
+
+
+
 }
 
 @media(max-width:900px){
-  .page{padding:22px 20px 40px}.hero{padding:100px 0 80px}.experiments{display:block;min-height:0}.experiment-stage{position:relative;top:auto;height:55vw;min-height:300px;max-height:520px;margin-bottom:28px}.experiment{grid-template-columns:44px 1fr;min-height:0;padding:28px 0}.info{min-height:0}.open{margin-top:28px}
+  .page{--page-gutter:20px;padding:22px var(--page-gutter) 0}.hero{padding:100px 0 80px}.experiments{display:block;min-height:0}.experiment-stage{position:relative;top:auto;height:55vw;min-height:300px;max-height:520px;margin-bottom:28px}.experiment{grid-template-columns:44px 1fr;min-height:0;padding:28px 0}.info{min-height:0}.open{margin-top:28px}
 }
 
 @media(max-width:560px){
@@ -212,7 +205,7 @@ h1{
   .experiment{grid-template-columns:36px 1fr;gap:16px;padding:24px 0}
   .visual{min-height:220px}
   .visual-text{font-size:11vw}
-  .footer{flex-direction:column;gap:8px}
+
 }
 
 .logo{flex-shrink:0}
@@ -221,7 +214,7 @@ html[data-theme="dark"],html[data-theme="dark"] body{background:#151515;color:va
 html[data-theme="dark"] .experiment-stage{background:#202020}
 html[data-theme="dark"] .experiment{color:var(--black);border-color:#555550}
 html[data-theme="dark"] :is(.intro,.stage-kicker,.stage-number,.number,.family,.description){color:var(--gray)}
-html[data-theme="dark"] :is(.hero,.footer){border-color:var(--black)}
+html[data-theme="dark"] .hero{border-color:var(--black)}
 html[data-theme="dark"] .experiment:is(:hover,:focus-visible),
 html[data-theme="dark"] .experiment:is(:hover,:focus-visible) :is(.number,.family,.description,.open,.lab-title){color:#F2C400}
 .experiment:focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -235,22 +228,32 @@ html[data-theme="dark"] .experiment:is(:hover,:focus-visible) :is(.number,.famil
   .preview-picker{display:block;position:absolute;top:12px;left:12px;max-width:calc(100% - 24px);height:36px;padding:0 8px;border:1px solid currentColor;background:inherit;color:inherit;font:inherit}
 }
 </style>
+<link rel="stylesheet" href="/css/site-chrome.css?v=1">
+<script src="/js/site-chrome.js?v=1" defer></script>
 </head>
 <body>
-<main class="page">
-  <header>
-    <a class="logo" href="/" aria-label="Bykineks">
-      <img src="../assets/logo/bykineks.svg" alt="Bykineks">
-    </a>
-    <nav class="nav" aria-label="Primary navigation">
-      <a href="/#fonts">Fonts</a>
-      <a href="../blog.html">Blogs</a>
-      <a href="../labs/" aria-current="page">Labs</a>
-      <a href="/about/">About</a>
-      <a href="/contact/">Contact</a>
+<div class="page">
+  <header class="home-header">
+
+  <a class="logo" href="/" aria-label="Bykineks">
+    <img src="/assets/logo/bykineks.svg" alt="Bykineks">
+  </a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
+    <a href="/#fonts">Fonts</a>
+    <a href="/blog/">Blogs</a>
+    <a href="/labs/" aria-current="page">Labs</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
     </nav>
-    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">&#9680;</span><span id="themeLabel">Dark</span></button>
-  </header>
+  </div>
+
+</header>
+
+  <main>
 
   <section class="hero">
     <div class="kicker">Bykineks / Experimental Type</div>
@@ -287,20 +290,26 @@ html[data-theme="dark"] .experiment:is(:hover,:focus-visible) :is(.number,.famil
     </div>
   </section>
 
-  <footer class="footer">
-    <div class="info">
-      <strong>Information</strong>
-      <a href="/about/">About ↗</a>
-      <a href="/contact/">Contact Us ↗</a>
-      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
-      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+  </main>
+
+  <footer class="bottom">
+  <nav class="information" aria-label="Footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
     </div>
-    <div class="brand-block">
-      <div class="brand">BYKINEKS</div>
-      <div class="copyline">2021–2026 Bykineks. All rights reserved</div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
-  </footer>
+  </nav>
+  <div class="footer-meta">
+    <div class="brand">BYKINEKS</div>
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
+  </div>
+</footer>
   <script>
     const experiments = Array.from(document.querySelectorAll(".experiment"));
     const frame = document.getElementById("experimentFrame");
@@ -324,6 +333,6 @@ html[data-theme="dark"] .experiment:is(:hover,:focus-visible) :is(.number,.famil
     });
   </script>
 
-</main>
+</div>
 </body>
 </html>
