@@ -204,3 +204,13 @@ html[data-theme="dark"] .symbols-hero-pattern {
 @media (prefers-reduced-motion: reduce) {
   .symbols-hero-pattern svg { transform: translate(-50%, -50%) rotate(var(--tilt)); transition: none; }
 }
+
+.page {
+  --page-gutter: 5.35vw;
+  padding-inline: var(--page-gutter);
+  padding-bottom: 0;
+}
+
+@media (max-width: 800px) {
+  .page { --page-gutter: 5vw; }
+}
