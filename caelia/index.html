@@ -31,7 +31,7 @@
   "creditText":"Bykineks"
 }
 </script>
-<link rel="stylesheet" href="/css/caelia.css?v=glyph-hero-2">
+<link rel="stylesheet" href="/css/caelia.css?v=site-chrome-1">
 <!-- GEO:PRODUCT-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -102,22 +102,30 @@
 }
 </script>
 <link rel="stylesheet" href="/css/home-theme.css?v=1">
+<link rel="stylesheet" href="/css/site-chrome.css?v=1">
 <script src="/js/home-theme.js"></script>
+<script src="/js/site-chrome.js?v=1" defer></script>
 </head>
 <body>
 <div class="page">
-<header>
-  <a class="logo" href="https://bykineks.com/" aria-label="Bykineks">
+<header class="home-header">
+
+  <a class="logo" href="/" aria-label="Bykineks">
     <img src="/assets/logo/bykineks.svg" alt="Bykineks">
   </a>
-  <nav class="nav" aria-label="Primary navigation">
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
     <a href="/#fonts">Fonts</a>
-    <a href="https://bykineks.com/blog/">Blogs</a>
-    <a href="https://bykineks.com/labs/">Labs</a>
-    <a href="https://bykineks.com/about/">About</a>
-    <a href="https://bykineks.com/contact/">Contact</a>
-  </nav>
-  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">&#9680;</span><span id="themeLabel">Dark</span></button>
+    <a href="/blog/">Blogs</a>
+    <a href="/labs/">Labs</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+
 </header>
 
 <main>
@@ -1531,18 +1539,22 @@
 </section>
 </main>
 
-<footer class="footer">
-  <div class="info">
-    <strong>Information</strong>
-    <a href="https://bykineks.com/about/">About ↗</a>
-    <a href="https://bykineks.com/contact/">Contact Us ↗</a>
-    <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest ↗</a>
-    <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
-    <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-  </div>
-  <div class="brand-block">
+<footer class="bottom">
+  <nav class="information" aria-label="Footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+  <div class="footer-meta">
     <div class="brand">BYKINEKS</div>
-    <div class="copyline">2021–2026 Bykineks. All rights reserved</div>
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
   </div>
 </footer>
 </div>
