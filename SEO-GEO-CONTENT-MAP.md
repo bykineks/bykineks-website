@@ -112,6 +112,20 @@ The article starts with hierarchy, readability, physical packaging constraints, 
 - Type-system article → the beauty-packaging application.
 - Sitemap and llms.txt → article.
 
+## Published: Alvera digital identity editorial (ED-01)
+
+- **Published:** 2026-12-05
+- **Title:** Dot-Matrix Typography for Digital Identity: From Music to Technology
+- **Canonical:** https://bykineks.com/blog/dot-matrix-typography-digital-identity/
+- **Primary query:** dot matrix font
+- **Secondary queries:** electronic music font, gaming display font, retro technology font, experimental typography
+- **Source:** complete approved ED-01 English draft; product facts checked against the current Alvera page and MyFonts listing on 2026-12-05.
+- **Evidence boundaries:** four styles (Regular/Bold × Circle/Square), designer Dede Kurniawan, modular construction and early-computing references. No new glyph/language claims, client-use claims, or licensing promises. The current site has a variable tester; the article does not assert that all distributed files are static or that the font itself animates.
+- **Existing imagery only:** alvera-pixel-display.webp (hero/OG), alvera-editorial.webp (Tears and Curves), alvera-code-specimen.webp; existing responsive variants reused. All presented as specimens or concepts.
+- **Entities:** requested author ID https://bykineks.com/about.html#dede-kurniawan linked via sameAs to the current https://bykineks.com/about/#dede-kurniawan; publisher https://bykineks.com/#organization; website https://bykineks.com/#website.
+- **Relationships:** Blog index and Blog schema → article; article → Alvera, MyFonts and type-system article; Alvera About paragraph → article; sitemap and llms.txt → article.
+- **Scope:** shared Blog design retained; product change is one contextual paragraph, using the complete source.
+
 ## High-priority content opportunities
 
 ### 1. Reading systems: Kineks Text vs Dareva
@@ -171,7 +185,7 @@ Focus on design consistency, script-specific conventions, spacing, language supp
 - `From Lettering to Typeface: What Has to Change?` → GIN and Dede's lettering/type-design background.
 - `OpenType Features That Actually Change a Design System` → Arshila.
 - `Interlocking Capitals: Ligature, Alternate, or System?` → Bilgen.
-- `What Dot Matrix Type Can Learn from Early Digital Displays` → Alvera.
+- Alvera digital identity editorial is published; a deeper historical article remains optional.
 - `Using Expressive Type in Packaging Without Losing the Brand` → Wakaba case study as evidence.
 - `Why Variable Font Axes Should Represent Design Decisions, Not Just Technology` → Bia and Labs.
 
