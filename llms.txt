@@ -34,6 +34,8 @@ Location: Indonesia
 
 ## Articles and research
 
+- Dot-Matrix Typography for Digital Identity: From Music to Technology: https://bykineks.com/blog/dot-matrix-typography-digital-identity/ — Modular display typography for electronic music, gaming, technology branding, and experimental posters, illustrated with existing Alvera specimens. Design possibilities, not client case studies.
+
 - Arshila for Fashion Editorials, Book Covers, and Visual Identities: https://bykineks.com/blog/arshila-font-uses/ — Practical uses for Arshila, with fashion, book-cover and music-packaging concepts, OpenType considerations, and a comparison with Bia.
 
 - Choosing Fonts for Skincare and Perfume Branding: https://bykineks.com/blog/fonts-for-skincare-and-perfume-branding/ — Evaluating readability, contrast, width, and hierarchy in beauty packaging, illustrated by Bia’s La Skin and Midnight Haze concepts.
