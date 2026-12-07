@@ -528,14 +528,14 @@ html[data-theme="dark"] { --blog-rule: #555550; }
   .site-header { align-items: center; }
 }
 
-.blog-landing {
+:is(.blog-landing, .blog-article-chrome) {
   --page-gutter: 5.35vw;
   padding-inline: var(--page-gutter);
   padding-bottom: 0;
 }
 
-.blog-landing .bottom .information a:hover { text-decoration: none; }
+:is(.blog-landing, .blog-article-chrome) .bottom .information a:hover { text-decoration: none; }
 
 @media (max-width: 700px) {
-  .blog-landing { --page-gutter: 5vw; }
+  :is(.blog-landing, .blog-article-chrome) { --page-gutter: 5vw; }
 }
