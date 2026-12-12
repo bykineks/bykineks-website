@@ -6,18 +6,50 @@
 <title>Field — Bykineks Labs</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta name="description" content="Field — an interactive generative typography experiment by Bykineks Labs using Kineks Compact.">
-<link rel="stylesheet" href="field.css">
+<link rel="stylesheet" href="/css/home-theme.css?v=1">
+<link rel="stylesheet" href="field.css?v=chrome-1">
 <script src="/js/home-theme.js?v=experiment-1"></script>
 <style>
 html[data-theme="dark"] { color-scheme:dark; }
 :is(a,button,input):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 html[data-theme="dark"] { --bg:#151515; --fg:#eeede8; --muted:#aaa9a3; --line:#767670; }
 html[data-theme="dark"] .stage-hint { color:#555; }
+.field-page { --page-gutter:4.7vw; padding:28px var(--page-gutter) 0; }
+.field-page .home-header .logo { width:72px; }
+.field-page .home-header .logo img { display:block; width:100%; }
+.field-page :is(.home-header,.bottom) a { color:inherit; text-decoration:none; }
+html.lab-preview .field-page :is(.home-header,.bottom) { display:none; }
+@media(max-width:900px) {
+  .field-page { --page-gutter:20px; padding-top:22px; }
+  .field-page .home-header .logo { width:44px; }
+}
 </style>
+<link rel="stylesheet" href="/css/site-chrome.css?v=1">
+<script src="/js/site-chrome.js?v=1" defer></script>
 <link rel="stylesheet" href="/labs/preview.css">
 <script src="/labs/preview.js"></script>
 </head>
 <body>
+<div class="field-page">
+<header class="home-header">
+
+  <a class="logo" href="/" aria-label="Bykineks">
+    <img src="/assets/logo/bykineks.svg" alt="Bykineks">
+  </a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
+    <a href="/#fonts">Fonts</a>
+    <a href="/blog/">Blogs</a>
+    <a href="/labs/">Labs</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+
+</header>
 <main class="field-lab">
   <header class="lab-header">
     <a class="brand" href="/labs/" aria-label="Back to Bykineks Labs">← LABS</a>
@@ -47,7 +79,6 @@ html[data-theme="dark"] .stage-hint { color:#555; }
     </div>
     <div class="fixed-spec"><span>PARTICLE</span><strong>5 PT</strong></div>
     <div class="fixed-spec"><span>COUNT</span><strong>300–1000 / GLYPH</strong></div>
-    </div>
     <div class="actions">
       <button id="pauseButton" type="button">Pause</button>
       <button id="resetButton" type="button">Reset ↺</button>
@@ -59,11 +90,30 @@ html[data-theme="dark"] .stage-hint { color:#555; }
     <div class="stage-hint">Move your pointer through the field. Each glyph is packed with 300–1000 smaller glyphs, filling its shape without touching.</div>
   </section>
 
-  <footer class="lab-footer">
+  <div class="lab-footer">
     <span>Kineks Compact Bold</span>
     <span id="status">A · 100 PARTICLES</span>
-  </footer>
+  </div>
 </main>
+<footer class="bottom">
+  <nav class="information" aria-label="Footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+  <div class="footer-meta">
+    <div class="brand">BYKINEKS</div>
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
+  </div>
+</footer>
+</div>
 <script src="field.js"></script>
 </body>
 </html>
