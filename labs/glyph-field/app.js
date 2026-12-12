@@ -6,8 +6,8 @@ const countEl=document.getElementById('count'), loading=document.getElementById(
 const TAU=Math.PI*2, DPR=()=>Math.min(window.devicePixelRatio||1,2);
 countEl.textContent=glyphs.length.toLocaleString()+' GLYPHS';
 const world=glyphs.map((g,i)=>{const u=(i+.5)/glyphs.length, phi=Math.acos(1-2*u), theta=Math.PI*(1+Math.sqrt(5))*(i+.5); const radial=7+8*((i*7919)%1000)/999; return {...g,p:[radial*Math.sin(phi)*Math.cos(theta),radial*Math.cos(phi),radial*Math.sin(phi)*Math.sin(theta)],index:i};});
-let W=innerWidth,H=innerHeight,focal=700;
-function resize(){W=innerWidth;H=innerHeight;focal=Math.min(W,H)*.92;canvas.width=Math.floor(W*DPR());canvas.height=Math.floor(H*DPR());canvas.style.width=W+'px';canvas.style.height=H+'px';ctx.setTransform(DPR(),0,0,DPR(),0,0)}
+let W,H,focal;
+function resize(){W=canvas.clientWidth;H=canvas.clientHeight;focal=Math.min(W,H)*.92;canvas.width=Math.floor(W*DPR());canvas.height=Math.floor(H*DPR());ctx.setTransform(DPR(),0,0,DPR(),0,0)}
 addEventListener('resize',resize);resize();
 let yaw=.18,pitch=.08,freeDistance=25,targetFreeDistance=25,selected=null,currentDistance=3.2,targetDistance=3.2,flight=null,dragging=false,moved=false,lastX=0,lastY=0;
 function focusDistanceFor(g){
@@ -30,7 +30,7 @@ function searchGlyph(q){const s=q.trim().toLowerCase();if(!s)return null;let cp=
 function pick(x,y){const target=selected?selected.p:[0,0,0],dist=selected?currentDistance:freeDistance;let best=null,bd=34;for(const g of world){const q=project(g.p,target,dist);if(!q||q.z>55)continue;const d=Math.hypot(q.x-x,q.y-y);const threshold=selected&&g===selected?Math.max(34,Math.min(120,1000/q.z)):Math.max(18,Math.min(34,420/q.z));if(d<threshold&&d<bd){bd=d;best=g}}return best}
 canvas.addEventListener('pointerdown',e=>{dragging=true;moved=false;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)});
 canvas.addEventListener('pointermove',e=>{if(!dragging||flight)return;const dx=e.clientX-lastX,dy=e.clientY-lastY;if(Math.abs(dx)+Math.abs(dy)>2)moved=true;lastX=e.clientX;lastY=e.clientY;yaw+=dx*.004;pitch=clamp(pitch+dy*.004,-1.42,1.42)});
-canvas.addEventListener('pointerup',e=>{dragging=false;if(!moved){const g=pick(e.clientX,e.clientY);if(g)beginFocus(g)}});canvas.addEventListener('pointercancel',()=>dragging=false);
+canvas.addEventListener('pointerup',e=>{dragging=false;if(!moved){const bounds=canvas.getBoundingClientRect();const g=pick(e.clientX-bounds.left,e.clientY-bounds.top);if(g)beginFocus(g)}});canvas.addEventListener('pointercancel',()=>dragging=false);
 canvas.addEventListener('wheel',e=>{e.preventDefault();const f=Math.exp(e.deltaY*.00115);if(selected){targetDistance=clamp(targetDistance*f,.32,16);currentDistance=lerp(currentDistance,targetDistance,.35)}else targetFreeDistance=clamp(targetFreeDistance*f,5,70)},{passive:false});
 search.addEventListener('keydown',e=>{if(e.key!=='Enter')return;const g=searchGlyph(search.value);if(g)beginFocus(g);else search.animate([{transform:'translateX(0)'},{transform:'translateX(-5px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:220})});
 addEventListener('keydown',e=>{if(e.key==='Escape'){clearSelection();search.blur()}});
