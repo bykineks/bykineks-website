@@ -1,10 +1,11 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Caelia — Glyph Field / 3D Glyph Universe V29</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="stylesheet" href="/css/home-theme.css?v=1">
 <style>
 @font-face{font-family:Caelia;src:url("assets/fonts/Caelia-Bold.woff2") format("woff2");font-weight:700;font-display:block}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050505;color:#eee;font-family:Arial,Helvetica,sans-serif}#gl{position:fixed;inset:0;width:100%;height:100%;display:block;cursor:grab}#gl:active{cursor:grabbing}
-header{position:fixed;z-index:5;left:32px;right:32px;top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.03em;color:#888}header a{color:#eee;text-decoration:none}.search{position:fixed;z-index:8;right:32px;top:84px;width:390px}.search input{width:100%;height:48px;border:1px solid #303030;background:#080808;color:#fff;padding:0 15px;outline:none;font:13px Arial}.search input:focus{border-color:#666}.hint{position:fixed;z-index:5;left:50%;bottom:96px;transform:translateX(-50%);font-size:12px;color:#666;letter-spacing:.04em;white-space:nowrap;pointer-events:none}.footer{position:fixed;z-index:5;left:32px;right:32px;bottom:26px;display:flex;justify-content:space-between;color:#666;font-size:11px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}.inspect{position:fixed;z-index:10;right:32px;bottom:70px;width:260px;padding:18px;border:1px solid #303030;background:rgba(5,5,5,.94);display:none}.inspect .big{font:700 72px/1 Caelia;color:#fff;margin-bottom:12px}.inspect .meta{font-size:11px;line-height:1.7;color:#888}.loading{position:fixed;z-index:20;inset:0;display:grid;place-items:center;background:#050505;color:#777;font-size:12px;letter-spacing:.08em}.loading.hidden{display:none}
-@media(max-width:700px){header{left:18px;right:18px;top:18px;font-size:10px}.search{left:18px;right:18px;top:70px;width:auto}.hint{bottom:82px;font-size:10px}.footer{left:18px;right:18px;bottom:18px;font-size:9px}.inspect{right:18px;bottom:60px;width:220px}}
+*{box-sizing:border-box}html,body{margin:0;background:var(--glyph-page-bg,#f7f6f2);color:var(--glyph-page-fg,#151515);font-family:Arial,Helvetica,sans-serif}#gl{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}#gl:active{cursor:grabbing}
+.glyph-toolbar{position:absolute;z-index:5;left:32px;right:32px;top:24px;display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.03em;color:#888}.glyph-toolbar a{color:#eee;text-decoration:none}.search{position:absolute;z-index:8;right:32px;top:84px;width:390px}.search input{width:100%;height:48px;border:1px solid #303030;background:#080808;color:#fff;padding:0 15px;outline:none;font:13px Arial}.search input:focus{border-color:#666}.hint{position:absolute;z-index:5;left:50%;bottom:96px;transform:translateX(-50%);font-size:12px;color:#666;letter-spacing:.04em;white-space:nowrap;pointer-events:none}.footer{position:absolute;z-index:5;left:32px;right:32px;bottom:26px;display:flex;justify-content:space-between;color:#666;font-size:11px;letter-spacing:.06em;text-transform:uppercase;pointer-events:none}.inspect{position:absolute;z-index:10;right:32px;bottom:70px;width:260px;padding:18px;border:1px solid #303030;background:rgba(5,5,5,.94);display:none}.inspect .big{font:700 72px/1 Caelia;color:#fff;margin-bottom:12px}.inspect .meta{font-size:11px;line-height:1.7;color:#888}.loading{position:absolute;z-index:20;inset:0;display:grid;place-items:center;background:#050505;color:#777;font-size:12px;letter-spacing:.08em}.loading.hidden{display:none}
+@media(max-width:700px){.glyph-toolbar{left:18px;right:18px;top:18px;font-size:10px}.search{left:18px;right:18px;top:70px;width:auto}.hint{bottom:82px;font-size:10px}.footer{left:18px;right:18px;bottom:18px;font-size:9px}.inspect{right:18px;bottom:60px;width:220px}}
 </style><script src="/js/home-theme.js?v=experiment-1"></script>
 <style>
 html[data-theme="dark"] { color-scheme:dark; }
@@ -15,8 +16,73 @@ html[data-theme="light"] .inspect { background:#f7f6f2; color:#151515; border-co
 html[data-theme="light"] .inspect :is(.big,.meta) { color:inherit; }
 html[data-theme="dark"] .search input { border-color:#767670; }
 .search input:focus-visible { outline:2px solid #eeede8; outline-offset:3px; }
-header, .hint, .footer { color:#aaa9a3; }
+.glyph-toolbar, .hint, .footer { color:#aaa9a3; }
+.glyph-page { --page-gutter:4.7vw; padding:28px var(--page-gutter) 0; }
+.glyph-page .home-header .logo { width:72px; }
+.glyph-page .home-header .logo img { display:block; width:100%; }
+.glyph-page :is(.home-header,.bottom) a { color:inherit; text-decoration:none; }
+html.lab-preview .glyph-page :is(.home-header,.bottom) { display:none; }
+@media(max-width:900px) {
+  .glyph-page { --page-gutter:20px; padding-top:22px; }
+  .glyph-page .home-header .logo { width:44px; }
+}
+html[data-theme="dark"] { --glyph-page-bg:#151515; --glyph-page-fg:#eeede8; }
+.glyph-stage {
+  position:relative;
+  isolation:isolate;
+  height:max(420px, calc(100svh - 140px));
+  margin-top:32px;
+  background:#050505;
+  color:#eee;
+}
+.glyph-toolbar a { color:inherit; }
+html.lab-preview .glyph-stage { position:fixed; inset:0; height:auto; margin:0; }
+html.lab-preview :is(.glyph-toolbar,.hint) { display:none; }
 </style>
+<link rel="stylesheet" href="/css/site-chrome.css?v=1">
+<script src="/js/site-chrome.js?v=1" defer></script>
 <link rel="stylesheet" href="/labs/preview.css">
 <script src="/labs/preview.js"></script>
-</head><body><canvas id="gl"></canvas><div id="loading" class="loading">BUILDING GLYPH FIELD</div><header><a href="/labs/">← LABS</a><div>BYKINEKS LABS / GLYPH FIELD / CAELIA</div><div id="count">0 GLYPHS</div></header><div class="search"><input id="search" placeholder="Search glyph, Unicode, or character…" autocomplete="off" spellcheck="false"></div><div class="hint">DRAG TO ORBIT · SCROLL TO TRAVEL · CLICK / SEARCH TO FOCUS · ESC TO RESET</div><div class="footer"><span>CAELIA BOLD</span><span>3D GLYPH UNIVERSE / CAMERA + DEPTH + CULLING</span></div><div id="inspect" class="inspect"><div id="ig" class="big"></div><div id="im" class="meta"></div></div><script src="app.js"></script></body></html>
+</head><body>
+<div class="glyph-page">
+<header class="home-header">
+
+  <a class="logo" href="/" aria-label="Bykineks">
+    <img src="/assets/logo/bykineks.svg" alt="Bykineks">
+  </a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
+    <a href="/#fonts">Fonts</a>
+    <a href="/blog/">Blogs</a>
+    <a href="/labs/">Labs</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+
+</header>
+<main class="glyph-stage" aria-label="Caelia Glyph Field">
+<canvas id="gl"></canvas><div id="loading" class="loading">BUILDING GLYPH FIELD</div><div class="glyph-toolbar"><a href="/labs/">← LABS</a><div>BYKINEKS LABS / GLYPH FIELD / CAELIA</div><div id="count">0 GLYPHS</div></div><div class="search"><input id="search" placeholder="Search glyph, Unicode, or character…" autocomplete="off" spellcheck="false"></div><div class="hint">DRAG TO ORBIT · SCROLL TO TRAVEL · CLICK / SEARCH TO FOCUS · ESC TO RESET</div><div class="footer"><span>CAELIA BOLD</span><span>3D GLYPH UNIVERSE / CAMERA + DEPTH + CULLING</span></div><div id="inspect" class="inspect"><div id="ig" class="big"></div><div id="im" class="meta"></div></div></main>
+<footer class="bottom">
+  <nav class="information" aria-label="Footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+  <div class="footer-meta">
+    <div class="brand">BYKINEKS</div>
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
+  </div>
+</footer>
+</div>
+<script src="app.js?v=chrome-1"></script></body></html>
