@@ -129,6 +129,17 @@ $('playVariable').addEventListener('click',()=>animationFrame!==null?stopAnimati
 $('resetVariable').addEventListener('click',resetVariable);
 
 const DEFAULT_SPECIMEN={size:Math.round(Math.min(200,Math.max(64,document.documentElement.clientWidth * .12))),leading:1.1,tracking:-0.025};
+const sizeRange=$('sizeRange'), sizeInput=$('sizeInput');
+const desktopSizeMax=Number(sizeRange.max);
+const mobileSpecimen=matchMedia('(max-width: 650px)');
+function updateSpecimenSizeLimit(){
+  const maxSize=mobileSpecimen.matches
+    ? Math.floor(document.documentElement.clientWidth * .155)
+    : desktopSizeMax;
+  sizeRange.max=sizeInput.max=Math.max(Number(sizeRange.min),maxSize);
+  sizeInput.value=sizeRange.value;
+}
+updateSpecimenSizeLimit();
 const testerModes = [...document.querySelectorAll('[data-bia-mode]')];
 testerModes.forEach(button => button.addEventListener('click', () => {
   testerModes.forEach(mode => {
@@ -169,10 +180,14 @@ function syncSpecimenControl(rangeId,inputId){
   input.addEventListener('blur',commitValue);
 }
 syncSpecimenControl('sizeRange','sizeInput');
+window.addEventListener('resize',()=>{
+  updateSpecimenSizeLimit();
+  applySpecimenControls();
+});
 syncSpecimenControl('leadingRange','leadingInput');
 syncSpecimenControl('trackingRange','trackingInput');
 $('resetSpecimen').addEventListener('click',()=>{
-  $('sizeRange').value=DEFAULT_SPECIMEN.size; $('sizeInput').value=DEFAULT_SPECIMEN.size;
+  $('sizeRange').value=DEFAULT_SPECIMEN.size; sizeInput.value=sizeRange.value;
   $('leadingRange').value=DEFAULT_SPECIMEN.leading; $('leadingInput').value=DEFAULT_SPECIMEN.leading;
   $('trackingRange').value=DEFAULT_SPECIMEN.tracking; $('trackingInput').value=DEFAULT_SPECIMEN.tracking;
   applySpecimenControls();
