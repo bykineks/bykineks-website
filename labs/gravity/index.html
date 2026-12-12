@@ -6,6 +6,7 @@
 <title>Gravity — Bykineks Labs</title>
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
 <meta name="description" content="Gravity — an interactive typography experiment by Bykineks Labs using Kineks Text Bold.">
+<link rel="stylesheet" href="/css/home-theme.css?v=1">
 <link rel="stylesheet" href="gravity.css">
 <script src="/js/home-theme.js?v=experiment-1"></script>
 <style>
@@ -13,11 +14,42 @@ html[data-theme="dark"] { color-scheme:dark; }
 :is(a,button,input):focus-visible { outline:2px solid currentColor; outline-offset:3px; }
 html[data-theme="dark"] { --bg:#151515; --fg:#eeede8; --muted:#aaa9a3; --line:#767670; --accent:var(--fg); }
 html[data-theme="dark"] .world.active small { color:#454540; }
+.gravity-page { --page-gutter:4.7vw; padding:28px var(--page-gutter) 0; }
+.gravity-page .home-header .logo { width:72px; }
+.gravity-page .home-header .logo img { display:block; width:100%; }
+.gravity-page :is(.home-header,.bottom) a { color:inherit; text-decoration:none; }
+html.lab-preview .gravity-page :is(.home-header,.bottom) { display:none; }
+@media(max-width:900px) {
+  .gravity-page { --page-gutter:20px; padding-top:22px; }
+  .gravity-page .home-header .logo { width:44px; }
+}
 </style>
+<link rel="stylesheet" href="/css/site-chrome.css?v=1">
+<script src="/js/site-chrome.js?v=1" defer></script>
 <link rel="stylesheet" href="/labs/preview.css">
 <script src="/labs/preview.js"></script>
 </head>
 <body>
+<div class="gravity-page">
+<header class="home-header">
+
+  <a class="logo" href="/" aria-label="Bykineks">
+    <img src="/assets/logo/bykineks.svg" alt="Bykineks">
+  </a>
+
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="Switch to dark theme" aria-pressed="false"><span class="theme-icon" aria-hidden="true">◐</span><span id="themeLabel">Dark</span></button>
+  <div class="home-menu">
+    <button class="home-menu-toggle" type="button" aria-label="Menu" aria-expanded="false" aria-controls="homeMenuNav"><svg class="home-menu-icon" width="22" height="15" viewBox="0 0 22 15" aria-hidden="true"><rect x="0" y=".25" width="22" height="2.5" rx="1"/><rect x="0" y="6.25" width="22" height="2.5" rx="1"/><rect x="0" y="12.25" width="22" height="2.5" rx="1"/></svg></button>
+    <nav id="homeMenuNav" aria-label="Primary navigation" hidden>
+    <a href="/#fonts">Fonts</a>
+    <a href="/blog/">Blogs</a>
+    <a href="/labs/">Labs</a>
+    <a href="/about/">About</a>
+    <a href="/contact/">Contact</a>
+    </nav>
+  </div>
+
+</header>
 <main class="gravity-lab">
   <header class="lab-header">
     <a class="brand" href="../../labs/" aria-label="Back to Bykineks Labs">← LABS</a>
@@ -59,11 +91,30 @@ html[data-theme="dark"] .world.active small { color:#454540; }
     <div id="word" class="word" aria-live="polite"></div>
   </section>
 
-  <footer class="lab-footer">
+  <div class="lab-footer">
     <span>Kineks Text Bold</span>
     <span id="worldStatus">Earth · 1.00 g</span>
-  </footer>
+  </div>
 </main>
+<footer class="bottom">
+  <nav class="information" aria-label="Footer">
+    <div class="footer-links">
+      <a href="/about/">About</a>
+      <a href="/contact/">Contact Us</a>
+    </div>
+    <div class="footer-links">
+      <a href="https://id.pinterest.com/bykineks/" target="_blank" rel="noopener noreferrer">Pinterest</a>
+      <a href="https://www.instagram.com/bykineks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/bykineks/?viewAsMember=true" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </nav>
+  <div class="footer-meta">
+    <div class="brand">BYKINEKS</div>
+    <a class="footer-top" href="" data-back-to-top>Back to top</a>
+    <small class="copy">2021&ndash;2026 Bykineks. All rights reserved</small>
+  </div>
+</footer>
+</div>
 <script src="gravity.js"></script>
 </body>
 </html>
