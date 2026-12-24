@@ -21,3 +21,21 @@ for (const type of ['pointerdown', 'pointermove']) {
 for (const type of ['pointerleave', 'pointerup', 'pointercancel']) {
   caeliaOpening.addEventListener(type, resetCaeliaGlyphs, { passive: true });
 }
+
+const caeliaMotion = caeliaOpening.querySelector('.caelia-motion');
+let caeliaPaused = false;
+
+function updateCaeliaMotion() {
+  caeliaMotion.hidden = caeliaReducedMotion.matches;
+  caeliaOpening.classList.toggle('is-paused', caeliaPaused);
+  caeliaMotion.textContent = caeliaPaused ? 'Play weight animation' : 'Pause weight animation';
+}
+caeliaMotion.addEventListener('click', () => {
+  caeliaPaused = !caeliaPaused;
+  updateCaeliaMotion();
+});
+caeliaReducedMotion.addEventListener('change', updateCaeliaMotion);
+new IntersectionObserver(([entry]) => {
+  caeliaOpening.classList.toggle('is-visible', entry.isIntersecting);
+}).observe(caeliaOpening);
+updateCaeliaMotion();
