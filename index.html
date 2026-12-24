@@ -22,7 +22,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 
-<link rel="stylesheet" href="css/home.css?v=home-menu-21">
+<link rel="stylesheet" href="css/home.css?v=caelia-variable-1">
 <!-- GEO:HOME-SCHEMA -->
 <script type="application/ld+json">
 {
@@ -171,8 +171,8 @@
       <a href="/bilgen/" aria-label="Bilgen"><span class="bilgen-home-word" aria-hidden="true"><span class="bilgen-title-b" aria-hidden="true">B</span><span class="bilgen-title-i" aria-hidden="true">I</span><span class="bilgen-title-lg" aria-hidden="true">LG</span><span class="bilgen-title-en" aria-hidden="true">EN</span></span></a>
     </div>
 
-    <div class="font-row caelia">
-      <a href="/caelia/">Caelia</a>
+    <div class="font-row caelia" id="home-caelia">
+      <a href="/caelia/" aria-label="Caelia">Caelia</a>
     </div>
 
     <div class="font-row dareva">
@@ -292,11 +292,12 @@
     const isAlvera = row.classList.contains('alvera');
     const isArshila = row.classList.contains('arshila');
     const isBilgen = row.classList.contains('bilgen');
+    const isCaelia = row.classList.contains('caelia');
     row.addEventListener('pointermove', function(e){
       const rect = row.getBoundingClientRect();
       const x = ((e.clientX - rect.left) / rect.width) * 100;
       row.style.setProperty('--mx', x + '%');
-      if ((isBia || isAlvera || isArshila || isBilgen) && specimenMotion.matches && e.pointerType === 'mouse') {
+      if ((isBia || isAlvera || isArshila || isBilgen || isCaelia) && specimenMotion.matches && e.pointerType === 'mouse') {
         const horizontal = Math.max(0, Math.min(1, x / 100));
         const vertical = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
         if (isBia) {
@@ -306,6 +307,8 @@
         } else if (isAlvera) {
           row.style.setProperty('--alvera-grade', Math.round(64 + horizontal * 36));
           row.style.setProperty('--alvera-weight', Math.round(400 + vertical * 300));
+        } else if (isCaelia) {
+          row.style.setProperty('--caelia-weight', Math.round(300 + horizontal * 400));
         } else if (isArshila) {
           row.style.setProperty('--arshila-width', Math.round(75 + horizontal * 50));
           row.style.setProperty('--arshila-weight', Math.round(100 + vertical * 800));
@@ -339,6 +342,40 @@
       row.style.setProperty('--mx', '50%');
       row.classList.remove('is-touching');
     });
+
+    if (isCaelia) {
+      const link = row.querySelector('a');
+      const names = ["Caelia","セリア","Սելիա","Селия","Σέλια","Ⲥⲉⲗⲓⲁ","𐊖𐊁𐊍𐊆𐊀","𖩔𖩘𖩛𖩊𖩆","𐊰𐊺𐊣𐊹𐊠"];
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+      let nameIndex = 0;
+      let rotation;
+
+      function updateCaeliaRotation() {
+        clearInterval(rotation);
+        if (reducedMotion.matches) {
+          nameIndex = 0;
+          link.textContent = names[0];
+          return;
+        }
+        if (document.hidden) return;
+
+        rotation = setInterval(function() {
+          nameIndex = (nameIndex + 1) % names.length;
+          link.textContent = names[nameIndex];
+        }, 500);
+      }
+
+      function resetCaeliaWeight() {
+        row.style.removeProperty('--caelia-weight');
+      }
+
+      row.addEventListener('pointerleave', resetCaeliaWeight);
+      row.addEventListener('pointercancel', resetCaeliaWeight);
+      specimenMotion.addEventListener('change', resetCaeliaWeight);
+      reducedMotion.addEventListener('change', updateCaeliaRotation);
+      document.addEventListener('visibilitychange', updateCaeliaRotation);
+      updateCaeliaRotation();
+    }
 
     row.addEventListener('pointerdown', function(e){
       if (e.pointerType === 'touch') {
