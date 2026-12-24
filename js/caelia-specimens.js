@@ -113,20 +113,5 @@
   const system = document.getElementById('system');
   new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) stop(); }).observe(system);
 
-  const cards = document.getElementById('weightCards');
-  for (const style of styles) {
-    const card = document.createElement('button');
-    card.type = 'button';
-    card.className = 'family-card';
-    card.innerHTML = '<div class="family-card-head"><strong>Caelia ' + style.textContent + '</strong><span>' + style.value + '</span></div><div class="family-card-sample" aria-hidden="true">Aa</div>';
-    card.querySelector('.family-card-sample').style.fontWeight = style.value;
-    card.addEventListener('click', () => {
-      stop();
-      setWeight(style.value);
-      system.scrollIntoView();
-      document.getElementById('liveSpecimen').focus({preventScroll:true});
-    });
-    cards.append(card);
-  }
   setWeight(weight.value);
 })();
